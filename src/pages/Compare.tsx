@@ -56,7 +56,7 @@ export default function Compare() {
       <Section id="cpaas">
         <Container>
           <SectionHead eyebrow="Build, rent or own" title="Three ways to run SMS — one that lets you keep everything"
-            lead="Hosted APIs rent you convenience at a per-message price. Open source is free to download but expensive to finish. SMPP Forge is the finished product you own." />
+            lead="Hosted APIs rent you convenience at a per-message price. Open source is free to download but expensive to finish. SMPP Forge is the finished product, licensed to run on your own infrastructure." />
           <div className="mt-14 overflow-x-auto rounded-3xl bg-white shadow-sm ring-1 ring-ink-100">
             <table className="w-full min-w-[680px] text-left text-sm">
               <caption className="sr-only">Hosted SMS APIs, open-source gateways and {SITE.name} compared</caption>

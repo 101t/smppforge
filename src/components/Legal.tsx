@@ -3,13 +3,13 @@ import { Container } from './ui';
 
 export const LEGAL_UPDATED = 'October 18, 2026';
 
-export function LegalPage({ title, children }: { title: string; children: React.ReactNode }) {
+export function LegalPage({ title, updated = LEGAL_UPDATED, children }: { title: string; updated?: string; children: React.ReactNode }) {
   return (
     <Page>
       <section className="bg-ink-950 pb-14 pt-32 text-white sm:pt-40">
         <Container className="max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{title}</h1>
-          <p className="mt-4 text-sm text-ink-300">Last updated: {LEGAL_UPDATED}</p>
+          <p className="mt-4 text-sm text-ink-300">Last updated: {updated}</p>
         </Container>
       </section>
       <Container className="max-w-3xl py-16">

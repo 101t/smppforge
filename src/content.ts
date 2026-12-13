@@ -62,6 +62,10 @@ export const pricingFaq: Faq[] = [
     a: `No. ${SITE.name} is licensed per deployment, so your cost does not climb with every message you send. Your carrier termination costs are between you and your carriers.`,
   },
   {
+    q: 'Is it open source?',
+    a: `No. ${SITE.name} is proprietary, commercial software. You license it to run on your own infrastructure; the source code is not distributed. The terms are in our software license agreement at ${SITE.url}/license.`,
+  },
+  {
     q: 'How does an evaluation work?',
     a: 'We start with a discovery call about your traffic, destinations and carriers, then run a guided proof of concept — usually on the built-in carrier simulator first, then on a share of real traffic — with a solutions engineer alongside your team.',
   },

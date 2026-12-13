@@ -1,12 +1,13 @@
 import { LegalPage } from '../components/Legal';
+import { Link } from 'react-router-dom';
 import { SITE } from '../site';
 
 export default function Terms() {
   return (
-    <LegalPage title="Terms of use">
+    <LegalPage title="Terms of use" updated="December 13, 2026">
       <section>
         <h2>1. Scope</h2>
-        <p>These terms govern your use of this website ({SITE.url}). Use of the {SITE.name} software itself is governed by the license agreement or order form you sign with us, or by the end-user license agreement of the marketplace you buy through; if they conflict with these terms, that agreement prevails.</p>
+        <p>These terms govern your use of this website ({SITE.url}). Use of the {SITE.name} software itself is governed by our <Link to="/license">software license agreement</Link>, together with any order form or agreement you sign with us, or the end-user license agreement of the marketplace you buy through; if they conflict with these terms, those prevail.</p>
       </section>
       <section>
         <h2>2. Website content</h2>

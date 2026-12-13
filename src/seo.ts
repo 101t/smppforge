@@ -23,7 +23,7 @@ export interface RouteMeta {
 export const ROUTES: RouteMeta[] = [
   {
     path: '/', name: 'Home', priority: 1.0, changefreq: 'weekly', faq: homeFaq, software: true,
-    title: `${SITE.name} — SMS Gateway & SMPP Platform You Own`,
+    title: `${SITE.name} — Self-Hosted SMS Gateway & SMPP Platform`,
     description: 'Carrier-grade SMS gateway software for operators, aggregators and enterprises. Connect customers, route to carriers worldwide, bill every message and stay compliant — on infrastructure you own.',
   },
   {
@@ -85,6 +85,11 @@ export const ROUTES: RouteMeta[] = [
     path: '/terms', name: 'Terms of use', priority: 0.2, changefreq: 'yearly',
     title: `Terms of Use | ${SITE.name}`,
     description: `Terms governing the use of the ${SITE.name} website.`,
+  },
+  {
+    path: '/license', name: 'Software license', priority: 0.2, changefreq: 'yearly',
+    title: `Software License Agreement | ${SITE.name}`,
+    description: `The commercial license for ${SITE.name}: proprietary software, licensed per deployment.`,
   },
 ];
 

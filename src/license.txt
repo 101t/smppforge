@@ -1,0 +1,124 @@
+SMPP Forge Software License Agreement
+
+Copyright (c) 2026 SMPP Forge. All rights reserved.
+
+SMPP Forge is proprietary, commercial software. It is not open source and no
+rights are granted except those stated in this agreement. By installing or using
+the software you ("Licensee") agree to these terms with SMPP Forge ("Licensor").
+If you do not agree, or have no written order or evaluation approval from
+Licensor, you may not use the software.
+
+1. Definitions
+
+"Software" means the SMPP Forge gateway, console, command-line tools, APIs,
+documentation and any updates Licensor provides. "Order" means an order form,
+quote or marketplace subscription accepted by Licensor. "Deployment" means one
+production instance of the Software, together with the test and standby copies
+needed to operate it.
+
+2. License grant
+
+Subject to this agreement and payment of the fees, Licensor grants Licensee a
+non-exclusive, non-transferable, non-sublicensable license, for the term in the
+Order, to install and run the Software in object form on infrastructure that
+Licensee controls, for Licensee's own business, for the number of Deployments in
+the Order.
+
+Licensee may provide messaging services to its own customers with the Software,
+and may give those customers access to the customer portal and messaging
+interfaces for that purpose.
+
+3. Plans
+
+Business: an annual production license per Deployment, with updates and
+business-hours support. Enterprise: a custom agreement, with the support and
+services stated in the Order. Support and service levels are only those stated
+in the Order.
+
+4. Evaluation
+
+An evaluation license is for testing only, lasts 30 days unless Licensor agrees
+otherwise in writing, and carries no fee, support commitment or warranty. Live
+traffic may be used only for a pilot that Licensor has approved in writing.
+
+5. Restrictions
+
+Licensee may not, and may not allow anyone else to:
+(a) copy the Software, except as needed for licensed use and backup;
+(b) sell, rent, lease, sublicense, distribute or publish the Software, or offer
+    the Software itself as a product or hosted platform for others to operate;
+(c) modify or create derivative works of the Software;
+(d) reverse engineer, decompile or disassemble it, except where the law permits
+    this despite a contractual restriction;
+(e) remove proprietary notices or circumvent license limits;
+(f) use it to build a competing product; or
+(g) use it to send unlawful, fraudulent or unsolicited messages.
+
+6. Ownership
+
+Licensor and its licensors own the Software and all intellectual property in it.
+The Software is licensed, not sold. Licensee owns its data. Licensor may use
+feedback Licensee provides without restriction or payment.
+
+7. Third-party components
+
+The Software includes third-party components under their own licenses, which
+govern those components and prevail over this agreement for them. Their notices
+are available from Licensor on request.
+
+8. Data and compliance
+
+The Software runs on Licensee's infrastructure and does not require Licensee to
+send message content or subscriber data to Licensor. Licensee is responsible for
+its infrastructure, carrier agreements, consent records and compliance with the
+laws on messaging, privacy and export that apply to it.
+
+9. Fees and records
+
+Fees and payment terms are stated in the Order and exclude taxes. Licensee will
+keep accurate records of its Deployments and, on reasonable notice and no more
+than once a year, let Licensor verify compliance with this agreement.
+
+10. Confidentiality
+
+The Software, its documentation and non-public pricing are Licensor's
+confidential information. Licensee will protect them with reasonable care and
+share them only with staff and contractors who need them and are bound to keep
+them confidential.
+
+11. Term and termination
+
+This agreement lasts for the term in the Order. Either party may terminate it if
+the other materially breaches it and does not cure the breach within 30 days of
+written notice. On expiry or termination Licensee must stop using the Software
+and destroy its copies; Licensee keeps its data. Sections 5, 6, 10, 12, 13 and
+14 survive.
+
+12. Warranty disclaimer
+
+Except as expressly stated in the Order, the Software is provided "as is",
+without warranties of any kind, including merchantability, fitness for a
+particular purpose and non-infringement. Licensor does not warrant uninterrupted
+operation or the delivery of any message by any carrier.
+
+13. Limitation of liability
+
+To the extent permitted by law, neither party is liable for indirect, incidental,
+special or consequential damages, or for lost profits, revenue or data. Each
+party's total liability is limited to the fees paid or payable for the Software
+in the 12 months before the claim, or US$100 for an evaluation. These limits do
+not apply to Licensee's breach of sections 2, 5 or 10, or to liability that
+cannot be limited by law.
+
+14. General
+
+A signed Order or agreement, or the end-user license agreement of the
+marketplace through which Licensee bought the Software, prevails over this
+agreement where they conflict. This agreement is governed by the laws of the
+State of New York, United States, without regard to conflict-of-law rules; the
+UN Convention on Contracts for the International Sale of Goods does not apply.
+The courts in New York, NY have exclusive jurisdiction. Licensee may not assign
+this agreement without Licensor's written consent. This agreement and the Order
+are the entire agreement on the Software.
+
+Licensing: sales@smppforge.com - https://smppforge.com/license

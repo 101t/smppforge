@@ -17,7 +17,7 @@ export default function Company() {
       <PageHero
         eyebrow="Company"
         title={<>Messaging infrastructure should belong to <span className="text-gradient">the businesses that run it.</span></>}
-        lead={`${SITE.name} builds carrier-grade SMS software for operators, aggregators and enterprises — software they own and control, without per-message tolls, lock-in or a patchwork of tools.`}
+        lead={`${SITE.name} builds carrier-grade SMS software for operators, aggregators and enterprises — software they run and control, without per-message tolls, lock-in or a patchwork of tools.`}
       />
 
       <Section>

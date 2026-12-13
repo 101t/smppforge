@@ -12,6 +12,7 @@ import Contact from './pages/Contact';
 import Slides from './pages/Slides';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
+import License from './pages/License';
 import NotFound from './pages/NotFound';
 import { canonical, routeFor } from './seo';
 
@@ -67,6 +68,7 @@ export default function App() {
       <Route path="/slides/:deck" element={<Slides />} />
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/terms" element={<Terms />} />
+      <Route path="/license" element={<License />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

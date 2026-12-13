@@ -105,6 +105,7 @@ const FOOTER: { title: string; links: { to: string; label: string }[] }[] = [
       { to: '/contact', label: 'Contact sales' },
       { to: '/privacy', label: 'Privacy policy' },
       { to: '/terms', label: 'Terms of use' },
+      { to: '/license', label: 'Software license' },
     ],
   },
 ];
