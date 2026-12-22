@@ -1,5 +1,5 @@
 /**
- * Copy and data shared by several pages, the slide decks and the structured data.
+ * Copy and data shared by several pages and the slide decks.
  * Keep claims in step with the product: describe what it does for the business, never how it is built.
  */
 import { SITE } from './site';
@@ -12,8 +12,6 @@ export interface Video {
   title: string;
   summary: string;
   seconds: number;
-  /** YouTube publish time. */
-  published: string;
   poster: string;
   /** Anything in the film the product does not do today. */
   note?: string;
@@ -22,18 +20,18 @@ export interface Video {
 /** The overview also opens from the homepage hero. */
 export const videos: Video[] = [
   {
-    id: '-2NZj0wC42E', title: 'Business overview', seconds: 118, published: '2026-10-23T12:30:30-07:00',
+    id: '-2NZj0wC42E', title: 'Business overview', seconds: 118,
     poster: '/videos/own-your-sms-business.jpg',
     summary: `See how ${SITE.name} connects customers to your carriers and where platform fees enter the cost of an SMS.`,
   },
   {
-    id: 'CjekBLBUn4w', title: 'Operator console tour', seconds: 706, published: '2026-10-24T13:16:13-07:00',
+    id: 'CjekBLBUn4w', title: 'Operator console tour', seconds: 706,
     poster: '/videos/product-tour.jpg',
     summary: 'Set up a customer, add credit and follow single and bulk sends through the carrier simulator.',
     note: 'The interceptors shown at 9:53 are planned functionality.',
   },
   {
-    id: 'P48SFhz8Xr4', title: 'Routing and failover', seconds: 764, published: '2026-11-16T08:35:25-08:00',
+    id: 'P48SFhz8Xr4', title: 'Routing and failover', seconds: 764,
     poster: '/videos/routing-tutorial.jpg',
     summary: 'Follow least-cost routing and number lookups, then see how traffic shifts when a carrier fails or runs out of credit.',
   },

@@ -79,7 +79,7 @@ export default function Home() {
               <span className="text-gradient">infrastructure.</span>
             </h1>
             <p className="mt-6 max-w-[33rem] text-base leading-relaxed text-ink-200 sm:text-lg lg:text-xl">
-              {SITE.name} gives operators, aggregators and enterprises one gateway to manage carrier routes, customer rates and SMS delivery.
+              {SITE.name} is a self-hosted SMS gateway for operators, aggregators and enterprises. Manage carrier routes, customer rates and SMS delivery in one place.
             </p>
             <div className="mt-8 flex flex-wrap gap-3 max-sm:grid">
               <ButtonLink to="/contact" size="lg" arrow>Request a demo</ButtonLink>

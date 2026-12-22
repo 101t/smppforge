@@ -8,18 +8,21 @@ build, prerendered to HTML per route, deployed to GitHub Pages on every push to 
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # type-check, client build, SSR build, prerender every route + sitemap into dist/
+npm run seo:check  # audit the generated site in dist/
 ```
 
 ## How the build works
 
 `npm run build` runs `scripts/prerender.mjs` after the Vite builds. For each route in `ROUTES`
 (`src/seo.ts`) it writes `dist/<route>.html` with the page already rendered and its own
-`<title>`, description, canonical, Open Graph / Twitter tags and JSON-LD (Organization,
-WebSite, SoftwareApplication, FAQPage, BreadcrumbList). It also writes `dist/404.html`
-(`noindex`) and `dist/sitemap.xml`. The browser then hydrates the page.
+`<title>`, description, canonical, Open Graph / Twitter tags and JSON-LD. It links each page
+to the website and publisher, adds breadcrumbs on inner pages, and describes the software on
+the home and platform pages. The build also writes `dist/404.html` (`noindex`) and
+`dist/sitemap.xml`. Browser navigation uses the same metadata as the prerendered pages.
 
-GitHub Pages serves `/platform` from `platform.html` with a 200, and serves `404.html` (status
-404) for anything else; the app then renders whichever route matches, so `/contact/` still works.
+GitHub Pages serves canonical URLs like `/platform` from `platform.html`. A trailing slash can
+hit the custom 404 response on GitHub Pages even when the browser can recover the page, so use
+the extensionless canonical URLs in links. The root canonical URL is `/`.
 
 Adding a page: create it in `src/pages/`, add a `<Route>` in `src/App.tsx` and its metadata to
 `ROUTES` in `src/seo.ts`. The prerender and sitemap pick it up automatically.
@@ -42,8 +45,24 @@ Adding a page: create it in `src/pages/`, add a `<Route>` in `src/App.tsx` and i
    Keep your existing MX records for `sales@` / `info@` untouched.
 5. Recommended: verify the domain under your GitHub account (Settings → Pages →
    Verified domains) so nobody else can claim it.
-6. After the first deploy, submit `https://smppforge.com/sitemap.xml` in Google Search
-   Console and Bing Webmaster Tools.
+
+## Search monitoring
+
+The build generates `dist/sitemap.xml` from the indexable canonical routes. `robots.txt`
+advertises it. Add a `lastmod` value only if it reflects a significant change to that page.
+[Google sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+
+`npm run seo:check` audits the built HTML before the deployment workflow uploads it. It checks
+for unique titles and descriptions, prerendered headings, valid internal links and anchors,
+canonical URLs, JSON-LD, social images, the 404 directive and sitemap coverage.
+
+- Submit `https://smppforge.com/sitemap.xml` from a verified property and monitor sitemap
+  processing and indexing. Use URL Inspection to check the live canonical URLs for the home,
+  platform and migration pages. [Google Search Console](https://search.google.com/search-console), [Bing Webmaster Tools](https://www.bing.com/webmasters/)
+- Check the published home and platform pages for Google-supported rich results and validate
+  the full JSON-LD graph. [Rich Results Test](https://search.google.com/test/rich-results), [Schema Markup Validator](https://validator.schema.org/)
+- Check the published home and platform pages on mobile for performance and Core Web Vitals.
+  [PageSpeed Insights](https://pagespeed.web.dev/)
 
 ## Demo-request form
 
@@ -69,7 +88,7 @@ Either key is public by design (it only allows sending to your inbox), so a repo
 | What | Where |
 |------|-------|
 | Brand name, emails, domain, office location | `src/site.ts` |
-| Page titles, descriptions, sitemap priorities | `src/seo.ts` |
+| Page titles, descriptions, indexing and structured data | `src/seo.ts` |
 | Videos, FAQs, comparison tables, sender-ID rules, roadmap, proof points | `src/content.ts` |
 | Video posters (copied from YouTube) | `public/videos/` |
 | Pages | `src/pages/*.tsx` |

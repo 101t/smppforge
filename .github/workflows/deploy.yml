@@ -30,6 +30,7 @@ jobs:
           # posts to FormSubmit, which mails sales@ once the inbox has activated the form.
           VITE_WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY }}
           VITE_FORM_ENDPOINT: ${{ vars.FORM_ENDPOINT }}
+      - run: npm run seo:check
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -14,39 +14,26 @@ import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 import License from './pages/License';
 import NotFound from './pages/NotFound';
-import { canonical, routeFor } from './seo';
+import { headTags, NOT_FOUND, routeFor, type RouteMeta } from './seo';
 
-/** Keeps title, description, canonical and social tags in step with in-app navigation. */
-function useRouteMeta(pathname: string) {
+/** Reuse the prerendered head on arrival, then replace its route metadata on navigation. */
+function useRouteMeta(meta: RouteMeta) {
   useEffect(() => {
-    const meta = routeFor(pathname);
-    document.title = meta.title;
-    const set = (selector: string, value: string) => document.head.querySelector(selector)?.setAttribute('content', value);
-    set('meta[name="description"]', meta.description);
-    set('meta[name="robots"]', meta.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large');
-    set('meta[property="og:title"]', meta.title);
-    set('meta[property="og:description"]', meta.description);
-    set('meta[property="og:url"]', canonical(meta.path));
-    set('meta[name="twitter:title"]', meta.title);
-    set('meta[name="twitter:description"]', meta.description);
-    let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (meta.noindex) {
-      link?.remove();
-    } else {
-      if (!link) {
-        link = document.createElement('link');
-        link.rel = 'canonical';
-        document.head.appendChild(link);
-      }
-      link.href = canonical(meta.path);
-    }
-  }, [pathname]);
+    if (document.head.querySelector('title')?.getAttribute('data-route-seo') === meta.path) return;
+
+    const template = document.createElement('template');
+    template.innerHTML = headTags(meta);
+    document.head.querySelectorAll('[data-route-seo]').forEach(tag => tag.remove());
+    document.head.append(template.content);
+  }, [meta]);
 }
 
 // Adding a route? Add its metadata to ROUTES in seo.ts — the prerender script and sitemap read it from there.
 export default function App() {
-  const { pathname, hash } = useLocation();
-  useRouteMeta(pathname);
+  const location = useLocation();
+  const { pathname, hash } = location;
+  const meta = routeFor(pathname);
+  useRouteMeta(meta);
 
   useEffect(() => {
     const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
@@ -54,8 +41,11 @@ export default function App() {
     else window.scrollTo(0, 0);
   }, [pathname, hash]);
 
+  if (meta === NOT_FOUND) return <NotFound />;
+
+  const routeLocation = pathname === meta.path ? undefined : { ...location, pathname: meta.path };
   return (
-    <Routes>
+    <Routes location={routeLocation}>
       <Route path="/" element={<Home />} />
       <Route path="/platform" element={<Platform />} />
       <Route path="/solutions" element={<Solutions />} />

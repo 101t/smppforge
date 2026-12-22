@@ -8,7 +8,7 @@ import { dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const SSR_DIR = 'dist-ssr';
-const { render, ROUTES, NOT_FOUND, headTags, canonical } = await import(pathToFileURL(`${SSR_DIR}/entry-server.js`).href);
+const { render, ROUTES, NOT_FOUND, headTags, canonical, escapeMarkup } = await import(pathToFileURL(`${SSR_DIR}/entry-server.js`).href);
 
 const template = readFileSync('dist/index.html', 'utf8');
 if (!template.includes('<!--seo-->') || !template.includes('<div id="root"></div>')) {
@@ -19,11 +19,11 @@ if (!template.includes('<!--seo-->') || !template.includes('<div id="root"></div
 const fonts = readdirSync('dist/assets').filter(f => /^(inter|space-grotesk)-latin-wght-normal-.*\.woff2$/.test(f));
 const preload = fonts.map(f => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`).join('\n    ');
 
-function page(meta, url) {
-  const html = render(url);
+function page(meta) {
+  const html = render(meta.path);
   return template
-    .replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, `${headTags(meta)}\n    ${preload}`)
-    .replace('<div id="root"></div>', `<div id="root" data-path="${meta.path}">${html}</div>`);
+    .replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, () => `${headTags(meta)}\n    ${preload}`)
+    .replace('<div id="root"></div>', () => `<div id="root" data-path="${escapeMarkup(meta.path)}">${html}</div>`);
 }
 
 function write(file, html) {
@@ -32,19 +32,11 @@ function write(file, html) {
 }
 
 for (const meta of ROUTES) {
-  write(meta.path === '/' ? 'dist/index.html' : `dist${meta.path}.html`, page(meta, meta.path));
+  write(meta.path === '/' ? 'dist/index.html' : `dist${meta.path}.html`, page(meta));
 }
-write('dist/404.html', page(NOT_FOUND, '/404'));
+write('dist/404.html', page(NOT_FOUND));
 
-const today = new Date().toISOString().slice(0, 10);
-const urls = ROUTES.filter(r => !r.noindex).map(r => [
-  '  <url>',
-  `    <loc>${canonical(r.path)}</loc>`,
-  `    <lastmod>${today}</lastmod>`,
-  `    <changefreq>${r.changefreq}</changefreq>`,
-  `    <priority>${r.priority.toFixed(1)}</priority>`,
-  '  </url>',
-].join('\n'));
+const urls = ROUTES.filter(meta => !meta.noindex).map(meta => `  <url><loc>${escapeMarkup(canonical(meta.path))}</loc></url>`);
 write('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 
 rmSync(SSR_DIR, { recursive: true, force: true });
