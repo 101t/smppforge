@@ -39,6 +39,9 @@
 @keyframes flow {
   to { stroke-dashoffset: -28; }
 }
+@keyframes route-pulse {
+  to { stroke-dashoffset: -100; }
+}
 @keyframes travel {
   from { offset-distance: 0%; opacity: 0; }
   12% { opacity: 1; }
@@ -163,4 +166,20 @@
 @media print {
   .slide { border-radius: 0; break-after: page; break-inside: avoid; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+/* Fit the whole 16:9 picture and toolbar, even after rotating a phone. */
+html:has(.video-dialog[open]) { overflow: hidden; }
+.video-dialog {
+  width: min(96vw, calc((100dvh - 4.5rem) * 16 / 9));
+  max-width: 100vw;
+  max-height: 100dvh;
+}
+.video-dialog::backdrop {
+  background: rgb(1 5 15 / 94%);
+  backdrop-filter: blur(8px);
+}
+.video-dialog[open] { animation: scale-in 180ms ease-out; }
+@media (max-width: 640px), (max-height: 500px) {
+  .video-dialog { width: min(100vw, calc((100dvh - 3.5rem) * 16 / 9)); }
 }

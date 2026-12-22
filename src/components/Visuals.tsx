@@ -139,7 +139,7 @@ export function ConsoleMock() {
           <aside className="hidden border-r border-ink-100 bg-ink-50/60 p-3 md:block">
             <div className="mb-3 flex items-center gap-2 px-2 py-1.5">
               <img src="/smppforge-logo.svg" alt="" className="h-5 w-5" />
-              <span className="font-display text-sm font-bold">Your brand</span>
+              <span className="font-display text-sm font-bold">SMPP Forge</span>
             </div>
             <ul className="space-y-0.5">
               {SIDEBAR.map(({ icon: I, label, active }) => (

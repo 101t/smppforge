@@ -181,7 +181,7 @@ export function FaqSection({ items, title = 'Frequently asked questions', tone =
         <div>
           <SectionHead align="left" eyebrow="FAQ" title={title} />
           <p className="mt-5 text-ink-600">
-            Something else on your mind? Email <a className="font-semibold text-brand-600 hover:underline" href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a> — a person, not a bot, will answer.
+            Have a question about your deployment? Email <a className="font-semibold text-brand-600 hover:underline" href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>.
           </p>
         </div>
         <FaqList items={items} />
@@ -190,7 +190,7 @@ export function FaqSection({ items, title = 'Frequently asked questions', tone =
   );
 }
 
-export function CtaBand({ title = 'Ready to own your messaging?', lead }: { title?: string; lead?: string }) {
+export function CtaBand({ title = 'See how your traffic would run', lead }: { title?: string; lead?: string }) {
   return (
     <section className="bg-white py-20 sm:py-24">
       <Container>
@@ -199,7 +199,7 @@ export function CtaBand({ title = 'Ready to own your messaging?', lead }: { titl
           <div className="relative mx-auto max-w-2xl">
             <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">{title}</h2>
             <p className="mt-5 text-lg text-ink-200">
-              {lead ?? `See ${SITE.name} on your own traffic profile. Tell us about your business and we will reply within ${SITE.responseTime} with a tailored demo.`}
+              {lead ?? `Share your monthly volume, top destinations and current gateway. We’ll reply within ${SITE.responseTime} to plan a demo for your team.`}
             </p>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               <ButtonLink to="/contact" size="lg" arrow>Request a demo</ButtonLink>

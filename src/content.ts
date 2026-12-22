@@ -19,34 +19,34 @@ export interface Video {
   note?: string;
 }
 
-/** The first one is shown large. */
+/** The overview also opens from the homepage hero. */
 export const videos: Video[] = [
   {
-    id: '-2NZj0wC42E', title: 'Own Your SMS Business', seconds: 118, published: '2026-10-23T12:30:30-07:00',
+    id: '-2NZj0wC42E', title: 'Business overview', seconds: 118, published: '2026-10-23T12:30:30-07:00',
     poster: '/videos/own-your-sms-business.jpg',
-    summary: `What ${SITE.name} does and who it is for, in two minutes: connect customers, route, bill and deliver, with no fee on every message.`,
+    summary: `See how ${SITE.name} connects customers to your carriers and where platform fees enter the cost of an SMS.`,
   },
   {
-    id: 'CjekBLBUn4w', title: 'An Enterprise SMS Gateway: From Zero to Delivered', seconds: 706, published: '2026-10-24T13:16:13-07:00',
+    id: 'CjekBLBUn4w', title: 'Operator console tour', seconds: 706, published: '2026-10-24T13:16:13-07:00',
     poster: '/videos/product-tour.jpg',
-    summary: 'The full console tour: onboard a customer, add credit, send single and bulk messages, and follow each one to delivery on the built-in simulator.',
-    note: 'The interceptors shown at 9:53 are not active yet. They are on our roadmap.',
+    summary: 'Set up a customer, add credit and follow single and bulk sends through the carrier simulator.',
+    note: 'The interceptors shown at 9:53 are planned functionality.',
   },
   {
-    id: 'P48SFhz8Xr4', title: 'Routing Tutorial: Failover, Least-Cost, MNP & HLR by Example', seconds: 764, published: '2026-11-16T08:35:25-08:00',
+    id: 'P48SFhz8Xr4', title: 'Routing and failover', seconds: 764, published: '2026-11-16T08:35:25-08:00',
     poster: '/videos/routing-tutorial.jpg',
-    summary: 'For technical teams: one example network, every routing strategy, and what happens when a carrier is down, out of credit or returns an error.',
+    summary: 'Follow least-cost routing and number lookups, then see how traffic shifts when a carrier fails or runs out of credit.',
   },
 ];
 
 export const homeFaq: Faq[] = [
   {
     q: `What is ${SITE.name}?`,
-    a: `${SITE.name} is SMS gateway software for businesses that send, sell or carry text messages at scale. It connects your customers and applications to mobile carriers worldwide, picks the best route for every message, bills each customer automatically and enforces local messaging rules — on infrastructure you control.`,
+    a: `${SITE.name} is SMS gateway software for businesses that send, sell or carry text messages at scale. It connects applications and customers to your carriers. Your team sets the routing, pricing and sender rules.`,
   },
   {
     q: 'Is it a hosted SMS API like Twilio or Vonage?',
-    a: `No. ${SITE.name} is self-hosted: it runs in your own cloud account or data center, over your own carrier agreements. You keep the margin, the customer relationships and the data. We provide the software, updates and support.`,
+    a: `You run ${SITE.name} in your own cloud account or data center. You arrange carrier connectivity and pay carriers directly. We provide the software, updates and support.`,
   },
   {
     q: 'Who is it for?',
@@ -54,22 +54,22 @@ export const homeFaq: Faq[] = [
   },
   {
     q: 'How is it priced?',
-    a: 'Licensing is quoted per deployment, based on your traffic, deployment model and support level — not as a markup on every message you send. Every engagement starts with a guided evaluation on your own traffic profile.',
+    a: 'We quote a license per deployment based on traffic, hosting model and support level. Budget separately for carriers, infrastructure and operations.',
   },
   {
     q: 'We run Jasmin today. How hard is it to switch?',
-    a: `${SITE.name} accepts the same HTTP requests as Jasmin and uses the same configuration model, so your customers’ integrations keep working. Most teams run both side by side and move traffic route by route over about five weeks.`,
+    a: `${SITE.name} supports Jasmin HTTP requests for sending, balances and rates. Test those requests and review any custom scripts before shifting traffic route by route.`,
   },
   {
     q: 'What happens when a carrier goes down?',
-    a: 'Traffic moves to the next-best route automatically. Every message is stored safely the moment it is accepted and delivered as soon as a route is available — and it is never sent twice, even if a server restarts mid-delivery.',
+    a: 'With failover configured, the gateway can try another carrier. If all routes are unavailable, queued messages may expire. Your refund rules determine how to handle failed delivery.',
   },
 ];
 
 export const platformFaq: Faq[] = [
   {
     q: 'Which protocols and interfaces are supported?',
-    a: 'Customers and carriers connect over SMPP versions 3.3, 3.4 and 5.0. Applications use a modern REST API with interactive documentation or the Jasmin-compatible HTTP API, and your team works in a web console.',
+    a: 'SMPP 3.4 is the primary interface, with 3.3 compatibility and limited 5.0 broadcast support. Applications use a modern REST API with interactive documentation or the Jasmin-compatible HTTP API, and your team works in a web console.',
   },
   {
     q: 'Can SMPP connections be encrypted?',
@@ -80,12 +80,20 @@ export const platformFaq: Faq[] = [
     a: 'Yes. Every customer gets a self-service portal to send messages, follow delivery, see their balance, prices, refund terms, credit history and invoices — and receives email alerts when their balance runs low.',
   },
   {
+    q: 'Can separate customers administer their own teams?',
+    a: 'Administrators manage all accounts in one installation. Customer users can review their own records. Use separate installations for independent administrators. Delegated reseller administration and single sign-on are unavailable today.',
+  },
+  {
+    q: 'What should we check after a restart?',
+    a: 'Verify two-factor sign-in, balances, rates and sender approvals before resuming traffic. Reload consent and regional rules. Reconcile top-ups and pending charges against your records, since a failed save can leave a change missing after restart.',
+  },
+  {
     q: 'Does it support high availability?',
-    a: 'Yes, as an active and standby pair. If the active server stops, the standby takes over automatically, usually within 30 seconds, and picks up the messages already stored in the shared database. Traffic also fails over between carriers on its own. Active-active clustering is on our roadmap.',
+    a: 'An optional standby server can take over if the active server stops. Test recovery times, balances and pending delivery reports in your deployment. Active-active clustering is planned.',
   },
   {
     q: 'Where does our data live?',
-    a: 'Entirely in your environment. Messages, phone numbers and customer records stay on infrastructure you control and are never sent to us. Phone numbers are masked in logs and message text is never written to them.',
+    a: 'You choose where to host the gateway and its records. Carriers process messages for delivery. Review number lookup services, callbacks and monitoring as part of your data flow assessment.',
   },
   {
     q: 'Can we test without touching live carriers?',
@@ -96,7 +104,7 @@ export const platformFaq: Faq[] = [
 export const pricingFaq: Faq[] = [
   {
     q: 'Do you charge per message?',
-    a: `No. ${SITE.name} is licensed per deployment, so your cost does not climb with every message you send. Your carrier termination costs are between you and your carriers.`,
+    a: `${SITE.name} is licensed per deployment. We charge no per-message platform fee. Carrier rates and infrastructure costs still apply.`,
   },
   {
     q: 'Is it open source?',
@@ -108,7 +116,7 @@ export const pricingFaq: Faq[] = [
   },
   {
     q: 'Can we buy through AWS Marketplace?',
-    a: 'An AWS Marketplace listing is coming soon. Until then we contract directly, and enterprise buyers can request a private offer.',
+    a: 'We contract directly today. Enterprise buyers can discuss custom terms with sales. An AWS Marketplace listing is on the roadmap.',
   },
   {
     q: 'What does support include?',
@@ -119,11 +127,11 @@ export const pricingFaq: Faq[] = [
 export const migrateFaq: Faq[] = [
   {
     q: 'Do our customers need to change their integrations?',
-    a: 'No. The Jasmin HTTP endpoints for sending, balance and rate queries keep working, and SMPP customers simply point their connection at the new gateway.',
+    a: 'Start by testing Jasmin HTTP requests for sending, balance and rate queries. SMPP customers will need to point their connections at the new gateway. Review custom behavior separately.',
   },
   {
     q: 'Can we run Jasmin and SMPP Forge side by side?',
-    a: 'Yes — that is the recommended path. Move a share of traffic, compare delivery, latency and billing, then cut over route by route with nothing to roll back.',
+    a: 'Yes — that is the recommended path. Move a share of traffic, compare delivery, latency and billing, then cut over route by route while keeping the original routes available for rollback.',
   },
   {
     q: 'What about our operations scripts?',
@@ -131,7 +139,7 @@ export const migrateFaq: Faq[] = [
   },
   {
     q: 'How long does a migration take?',
-    a: 'A typical cut-over takes about five weeks: one week of evaluation, two to four weeks of parallel running, and a monitored final cut-over.',
+    a: 'Our example plan allows one week for evaluation, three for parallel operation and one for cutover. Custom scripts, approvals and carrier testing can change that schedule.',
   },
 ];
 
@@ -141,13 +149,13 @@ export type Mark = true | false | 'partial';
 
 /** Hosted APIs vs open-source gateways vs SMPP Forge — what a buyer weighs. */
 export const threeWay: { label: string; cpaas: Mark; oss: Mark; forge: Mark }[] = [
-  { label: 'Keep your margin — no markup on every message', cpaas: false, oss: true, forge: true },
-  { label: 'Message data stays on your own servers', cpaas: false, oss: true, forge: true },
+  { label: 'No per-message platform markup', cpaas: false, oss: true, forge: true },
+  { label: 'Self-hosted message storage', cpaas: false, oss: true, forge: true },
   { label: 'Bill your own customers: rate cards, invoices, refunds', cpaas: false, oss: 'partial', forge: true },
   { label: 'Compliance controls built in', cpaas: true, oss: false, forge: true },
   { label: 'Ready-made console for operators and customers', cpaas: true, oss: 'partial', forge: true },
-  { label: 'Vendor support with a response-time SLA', cpaas: true, oss: false, forge: true },
-  { label: 'Live without building in-house tooling', cpaas: true, oss: false, forge: true },
+  { label: 'Contractual response times available', cpaas: true, oss: false, forge: true },
+  { label: 'Built-in reporting tools', cpaas: true, oss: false, forge: true },
 ];
 
 export type Cell = { v: string; ok: Mark };
@@ -158,7 +166,7 @@ const part = (v: string): Cell => ({ v, ok: 'partial' });
 /** Public vendor documentation, October 2026. Re-check before campaigns. */
 export const openSource: { feature: string; forge: Cell; jasmin: Cell; kannel: Cell }[] = [
   { feature: 'License & support', forge: yes('Commercial, vendor-supported'), jasmin: part('Open source, community'), kannel: part('Open source, community') },
-  { feature: 'SMPP versions', forge: yes('3.3 · 3.4 · 5.0'), jasmin: part('3.4'), kannel: part('3.3 · 3.4') },
+  { feature: 'SMPP versions', forge: yes('3.4, 3.3 compatibility, limited 5.0 broadcast'), jasmin: part('3.4'), kannel: part('3.3 · 3.4') },
   { feature: 'Accept customer SMPP connections', forge: yes('Built in'), jasmin: yes('Built in'), kannel: part('Separate add-on') },
   { feature: 'Web console for operators & customers', forge: yes('Built in, 30+ screens'), jasmin: part('Community add-on'), kannel: no('Status page only') },
   { feature: 'Modern REST API with interactive docs', forge: yes('Built in'), jasmin: part('Separate service'), kannel: no('Basic HTTP only') },
@@ -209,12 +217,12 @@ export const roadmap = {
     'SMPP and HTTP gateway with operator console and customer portal',
     'Least-cost, failover and number-portability routing',
     'Prepaid and postpaid billing, rate cards, invoices and refund rules',
-    'Store-and-forward delivery that never sends a message twice',
+    'Optional message queuing and carrier failover',
     'Fraud Shield against SMS pumping, and a one-time passcode API',
     'Sender-ID registry with look-alike protection',
-    'Regional opt-in, quiet-hour and content rules',
+    'Regional rules via API, with UTC quiet hours and reload after restart',
     'Automatic takeover by a standby server',
-    'Bulk campaigns of up to 100,000 messages that resume after a restart',
+    'Bulk campaigns of up to 100,000 messages with optional persistent storage',
     'Rich messages: flash alerts, contact cards, push links and more',
     'Analytics, revenue and margin reports, low-balance alerts',
   ],
@@ -232,8 +240,8 @@ export const roadmap = {
 
 /** Plain-language figures that are true of the product today. */
 export const proofPoints = [
-  { value: '1,000s', label: 'messages per second', sub: 'on a single server' },
-  { value: '100K', label: 'messages per campaign', sub: 'paced, tracked and resumable' },
+  { value: '2', label: 'billing models', sub: 'prepaid and postpaid' },
+  { value: '100K', label: 'messages per campaign', sub: 'with progress tracking' },
   { value: '30+', label: 'console screens', sub: 'for your team and your customers' },
-  { value: '0', label: 'duplicate sends', sub: 'even when a server restarts' },
+  { value: '24×7', label: 'support available', sub: 'under an Enterprise agreement' },
 ];

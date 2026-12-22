@@ -1,7 +1,7 @@
 import {
   CodeXml, Network, MonitorSmartphone, Webhook, Zap, Contact, Link2, Music, Activity, Languages, ChartColumn, Truck,
   ChartPie, MapPinned, Clock3, FileSpreadsheet, SearchCheck, History, Cloud, Building, Server, CircleCheck, Clock,
-  GitBranch, Send, Receipt, ShieldCheck,
+  GitBranch, Send, Receipt, ShieldCheck, Play,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Page } from '../components/Layout';
@@ -9,7 +9,8 @@ import {
   Container, Section, SectionHead, ButtonLink, TextLink, IconBadge, CheckList, StatTile, PageHero, DarkBackdrop, FaqSection, CtaBand,
 } from '../components/ui';
 import { ConsoleMock, RouteCard, InvoiceCard, ComplianceCard } from '../components/Visuals';
-import { platformFaq, roadmap, proofPoints } from '../content';
+import { VideoButton, duration } from '../components/VideoCard';
+import { platformFaq, roadmap, proofPoints, videos } from '../content';
 import { SITE } from '../site';
 
 const ANCHORS = [
@@ -20,7 +21,7 @@ const ANCHORS = [
 const MODULES: { id: string; icon: LucideIcon; name: string; sub: string }[] = [
   { id: 'connect', icon: Network, name: 'Connect', sub: 'SMPP, API and portal' },
   { id: 'route', icon: GitBranch, name: 'Route', sub: 'Least-cost and failover' },
-  { id: 'deliver', icon: Send, name: 'Deliver', sub: 'Stored, never sent twice' },
+  { id: 'deliver', icon: Send, name: 'Deliver', sub: 'Retries and receipts' },
   { id: 'bill', icon: Receipt, name: 'Bill', sub: 'Rates, invoices, refunds' },
   { id: 'protect', icon: ShieldCheck, name: 'Protect', sub: 'Sender IDs and consent' },
   { id: 'insights', icon: ChartColumn, name: 'Insights', sub: 'Traffic, delivery, margin' },
@@ -91,8 +92,8 @@ export default function Platform() {
     <Page>
       <PageHero
         eyebrow="Platform"
-        title={<>One platform to connect, route, bill and <span className="text-gradient">protect every message.</span></>}
-        lead={`${SITE.name} replaces the patchwork of gateways, billing scripts, spreadsheets and compliance checklists with a single product your whole team can run.`}
+        title={<>From carrier routing to <span className="text-gradient">customer billing.</span></>}
+        lead={`Manage customer accounts, carrier connections and invoices in ${SITE.name}. Run the gateway in your cloud or data center and set your own pricing and routing policies.`}
         actions={<><ButtonLink to="/contact" size="lg" arrow>Request a demo</ButtonLink><ButtonLink to="/pricing" size="lg" variant="ghost-dark">See pricing</ButtonLink></>}
         aside={<ModuleMap />}
       />
@@ -108,7 +109,7 @@ export default function Platform() {
       <Block id="connect" eyebrow="Connect" title="Let customers connect any way they like"
         lead="Aggregators connect over SMPP. Developers call a modern API. Business users click Send in a portal. One platform serves all three — with the same rules for each."
         points={[
-          'SMPP versions 3.3, 3.4 and 5.0',
+          'SMPP 3.4, with 3.3 compatibility and limited 5.0 broadcast support',
           'A modern REST API with interactive documentation',
           'Jasmin-compatible HTTP API, so existing integrations keep working',
           'A verification API that sends and checks one-time passcodes',
@@ -119,73 +120,75 @@ export default function Platform() {
           { icon: CodeXml, title: 'Developers', body: 'A clean REST API with interactive docs and instant quotes for any message.' },
           { icon: Network, title: 'Aggregators & resellers', body: 'Standard SMPP connections with their own credentials and limits.' },
           { icon: MonitorSmartphone, title: 'Business users', body: 'Send, schedule and follow messages from the web portal.' },
-          { icon: Webhook, title: 'Your systems', body: 'Signed real-time notifications for every event that matters.' },
+          { icon: Webhook, title: 'Your systems', body: 'Signed webhooks for delivery, billing and inbound events.' },
         ]} />}
       />
 
-      <Block id="route" tone="muted" reverse eyebrow="Route" title="Send every message the smartest way"
-        lead="Routing is where SMS businesses make or lose money. SMPP Forge picks the best carrier for every message — on price, on quality and on the subscriber’s current network."
+      <Block id="route" tone="muted" reverse eyebrow="Route" title="Balance cost and delivery quality"
+        lead="Set a routing policy for each destination. Factor in carrier prices, delivery quality and the subscriber’s current network."
         points={[
           'Least-cost routing by country and network, weighted by delivery quality and time of day',
           'Automatic failover — a struggling carrier is taken out of rotation and tested before traffic returns',
           'Weighted load balancing across carriers, optionally sticky per customer',
           'Number portability from a local ported-number database, with country-specific lookup providers as backup',
-          'Lookups run on a strict time budget, so a slow provider never holds a message',
+          'Time limits on external lookups to reduce delays',
         ]}
-        aside={<Panel label="Live route selection"><RouteCard /><p className="mt-4 text-sm text-ink-300">The cheapest carrier is offline, so traffic goes to the next-best route automatically — and comes back when it recovers.</p></Panel>}
+        aside={<Panel label="Example route selection"><RouteCard /><p className="mt-4 text-sm text-ink-300">The cheapest carrier is offline, so traffic goes to the next-best route automatically — and comes back when it recovers.</p></Panel>}
       >
-        <div className="mt-8"><TextLink to="/#videos">Watch the 12-minute routing tutorial</TextLink></div>
+        <div className="mt-8"><VideoButton video={videos[2]} className="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:underline">
+          <Play className="size-4 fill-current" aria-hidden /> Watch the routing tutorial · {duration(videos[2])}
+        </VideoButton></div>
       </Block>
 
-      <Block id="deliver" eyebrow="Deliver" title="Delivery you can promise your customers"
-        lead="Messages are accepted instantly, stored safely and delivered at each carrier’s pace. Outages, throttling and restarts are handled for you — invisibly."
+      <Block id="deliver" eyebrow="Deliver" title="Plan for delays and carrier outages"
+        lead="Choose when to try a backup route and how long a message stays valid. A login code and a billing reminder can have different expiry windows."
         points={[
-          'Every message is stored the moment it is accepted — before your customer even gets a reply',
+          'Persistent queuing is optional. Individual sends can go directly to the carrier if queuing fails.',
           'Busy or unavailable carriers are retried patiently, or skipped for the next route',
-          'Never sent twice, even when a server stops mid-delivery',
-          'Bulk campaigns of up to 100,000 messages — paced, tracked, cancellable and resumed after a restart',
-          'Scheduled delivery and validity periods; expired messages reported and refunded by your rules',
-          'Delivery reports matched reliably, even when carriers format message IDs differently',
+          'After a crash, the default policy avoids resending uncertain submissions. They can expire without a delivery receipt.',
+          'Track or cancel campaigns of up to 100,000 messages. Enable persistent storage to resume them after a restart.',
+          'Schedule sends and set refund rules for expired messages',
+          'Match reports across different carrier message ID formats',
         ]}
         aside={
           <div>
             <h3 className="mb-4 text-lg font-bold text-ink-950">Every message type your customers ask for</h3>
             <Tiles items={[
-              { icon: Zap, title: 'Flash alerts', body: 'Appear on screen instantly — ideal for urgent and safety alerts.' },
+              { icon: Zap, title: 'Flash alerts', body: 'Display an alert directly on compatible handsets.' },
               { icon: Languages, title: 'Any language', body: 'Long messages in every alphabet and emoji, split and rejoined seamlessly.' },
               { icon: Contact, title: 'Contact cards', body: 'Send a business card the phone can save in one tap.' },
               { icon: Link2, title: 'Push links', body: 'Deliver a web link that opens straight from the message.' },
-              { icon: Activity, title: 'Reachability checks', body: 'Silent messages that confirm a phone is reachable, never shown.' },
+              { icon: Activity, title: 'Reachability checks', body: 'Check device reachability on supporting networks.' },
               { icon: Music, title: 'Legacy formats', body: 'Ringtones and binary payloads for specialist devices.' },
             ]} />
           </div>
         }
       />
 
-      <Block id="bill" tone="muted" reverse eyebrow="Bill" title="Billing you can trust to the last message"
-        lead="Price customers your way, charge every message exactly and invoice from what was actually sent. Finance gets numbers it can trust; customers get transparency they appreciate."
+      <Block id="bill" tone="muted" reverse eyebrow="Bill" title="Set rates and reconcile invoices"
+        lead="Give finance a breakdown of charges by country, message segment and customer. Compare those charges with carrier pricing and account for refunds."
         points={[
           'Prepaid balances and postpaid credit limits, per customer',
           'Rate cards by country and network, with customer-specific prices',
-          'Credit is reserved before sending, so simultaneous traffic can never overspend a balance',
+          'Credit reservations before sending for prepaid accounts',
           'Each message billed by the exact number of parts it is sent in — in any language',
           'Refund rules for rejected, undelivered or expired messages, with an optional hold window',
-          'Invoices itemized by country and emailed to customers; low-balance alerts and top-up receipts',
+          'Invoices by country, low-balance alerts and top-up receipts',
         ]}
-        aside={<Panel label="Itemized invoicing"><InvoiceCard /><p className="mt-4 text-sm text-ink-300">One line per destination country, refunds applied exactly once, ready to send.</p></Panel>}
+        aside={<Panel label="Itemized invoicing"><InvoiceCard /><p className="mt-4 text-sm text-ink-300">Example invoice with destination charges and a credit for undelivered messages.</p></Panel>}
       />
 
-      <Block id="protect" eyebrow="Protect" title="Compliance and security on every message"
-        lead="The same checks run on every path — API, SMPP, portal and bulk — so there is no side door for spam, spoofing or unconsented marketing."
+      <Block id="protect" eyebrow="Protect" title="Control who can send and when"
+        lead="Connect your sender registry and consent process to the gateway. Test how your policies handle unapproved brands, blocked numbers and traffic spikes."
         points={[
           'Sender-name registry that locks each name to its verified owner and approved countries',
           'Look-alike detection, so near-copies of a registered brand are caught',
-          'Opt-in checks, quiet hours and content rules by region',
-          'Fraud Shield: limits per number, range and country, passcode conversion checks and alerts that stop SMS pumping',
+          'API-managed consent and regional rules with UTC quiet hours. Reload these records after a restart.',
+          'Fraud Shield checks traffic volume and passcode conversion rates to flag potential SMS pumping',
           'Number blocklists and numeric-only destinations enforced before a carrier sees the message',
           'Two-factor sign-in, roles, IP allowlists and an audit trail',
         ]}
-        aside={<div className="space-y-4"><ComplianceCard /><div className="rounded-2xl bg-ink-50 p-6 ring-1 ring-ink-100"><p className="text-sm text-ink-600">Regulators from Spain to Singapore now require registered sender names. See how each market works and how {SITE.name} enforces it.</p><div className="mt-4"><TextLink to="/security">Security & compliance</TextLink></div></div></div>}
+        aside={<div className="space-y-4"><ComplianceCard /><div className="rounded-2xl bg-ink-50 p-6 ring-1 ring-ink-100"><p className="text-sm text-ink-600">Review sender rules by market and the controls your team needs to configure before launch.</p><div className="mt-4"><TextLink to="/security">Security & compliance</TextLink></div></div></div>}
       />
 
       <Section id="insights" tone="muted">
@@ -227,7 +230,10 @@ export default function Platform() {
               'Health checks and metrics that plug into your monitoring',
               'A built-in carrier simulator to test changes safely',
             ]} />
-            <div className="mt-8"><TextLink dark to="/#videos">Watch the full console tour</TextLink></div>
+            <div className="mt-8"><VideoButton video={videos[1]} className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:underline">
+              <Play className="size-4 fill-current" aria-hidden /> Watch the console tour · {duration(videos[1])}
+            </VideoButton>
+            <p className="mt-2 text-xs text-ink-200">{videos[1].note}</p></div>
           </div>
           <ConsoleMock />
         </Container>
@@ -235,11 +241,11 @@ export default function Platform() {
 
       <Section id="deploy">
         <Container>
-          <SectionHead eyebrow="Deploy" title="Runs where you need it — and nowhere else"
-            lead="SMPP Forge ships as a standard container image. Your messages, numbers and customer records stay inside the environment you choose." />
+          <SectionHead eyebrow="Deploy" title="Choose where to run the gateway"
+            lead="Your team controls hosting, access and storage. Each deployment has one administrative boundary. Use separate instances for customers who need independent administrators." />
           <div className="mt-14 grid gap-5 md:grid-cols-3">
             {[
-              { icon: Cloud, title: 'Amazon Web Services', body: 'Run in your own AWS account and region. AWS Marketplace listing coming soon.' },
+              { icon: Cloud, title: 'Amazon Web Services', body: 'Run in your own AWS account and choose the region.' },
               { icon: Building, title: 'Private cloud', body: 'Any Linux host or container platform in the cloud provider you already trust.' },
               { icon: Server, title: 'On-premise', body: 'Inside your own data center — including isolated networks within an operator core.' },
             ].map(({ icon, title, body }) => (
@@ -258,15 +264,15 @@ export default function Platform() {
 
       <Section tone="muted">
         <Container>
-          <SectionHead eyebrow="Roadmap" title="A transparent roadmap"
-            lead="We tell you what ships today and what is coming next, so you can plan your rollout with confidence." />
+          <SectionHead eyebrow="Roadmap" title="Available and planned features"
+            lead="Base your rollout on available features. Planned items have no committed release date." />
           <div className="mt-14 grid gap-6 lg:grid-cols-2">
             <div className="rounded-3xl bg-white p-8 ring-1 ring-ink-100">
               <h3 className="flex items-center gap-2 text-lg font-bold text-emerald-700"><CircleCheck className="h-5 w-5" aria-hidden />Available today</h3>
               <ul className="mt-5 space-y-3">{roadmap.available.map(r => <li key={r} className="flex gap-3 text-ink-700"><span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-emerald-500" />{r}</li>)}</ul>
             </div>
             <div className="rounded-3xl bg-white p-8 ring-1 ring-ink-100">
-              <h3 className="flex items-center gap-2 text-lg font-bold text-amber-700"><Clock className="h-5 w-5" aria-hidden />Coming next</h3>
+              <h3 className="flex items-center gap-2 text-lg font-bold text-amber-700"><Clock className="h-5 w-5" aria-hidden />Planned</h3>
               <ul className="mt-5 space-y-3">{roadmap.next.map(r => <li key={r} className="flex gap-3 text-ink-700"><span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-amber-500" />{r}</li>)}</ul>
             </div>
           </div>

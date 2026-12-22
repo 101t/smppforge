@@ -24,12 +24,12 @@ export const ROUTES: RouteMeta[] = [
   {
     path: '/', name: 'Home', priority: 1.0, changefreq: 'weekly', faq: homeFaq, software: true,
     title: `${SITE.name} — Self-Hosted SMS Gateway & SMPP Platform`,
-    description: 'Carrier-grade SMS gateway software for operators, aggregators and enterprises. Connect customers, route to carriers worldwide, bill every message and stay compliant — on infrastructure you own.',
+    description: 'Run a self-hosted SMS gateway with your own carriers. Manage routing, billing and delivery reports with no per-message platform fee.',
   },
   {
     path: '/platform', name: 'Platform', priority: 0.9, changefreq: 'monthly', faq: platformFaq, software: true,
     title: `Platform — SMS Routing, Billing & Delivery | ${SITE.name}`,
-    description: 'One SMS platform to connect customers over SMPP and HTTP, route each message to the best carrier, bill automatically and deliver reliably — with nothing ever sent twice.',
+    description: 'Explore SMPP and HTTP connections, least-cost routing, carrier failover, billing, sender controls and deployment options for your SMS gateway.',
   },
   {
     path: '/solutions', name: 'Solutions', priority: 0.8, changefreq: 'monthly',
@@ -48,8 +48,8 @@ export const ROUTES: RouteMeta[] = [
   },
   {
     path: '/migrate-from-jasmin', name: 'Migrate from Jasmin', priority: 0.8, changefreq: 'monthly', faq: migrateFaq,
-    title: `Jasmin SMS Gateway Alternative — Migrate in Weeks | ${SITE.name}`,
-    description: 'Outgrown Jasmin? SMPP Forge keeps your Jasmin HTTP API working and adds billing, compliance and a full console. Most teams switch in about five weeks.',
+    title: `Jasmin SMS Gateway Migration Guide | ${SITE.name}`,
+    description: 'Review Jasmin HTTP compatibility, test custom integrations and compare delivery and billing before migrating routes to SMPP Forge.',
   },
   {
     path: '/pricing', name: 'Pricing', priority: 0.8, changefreq: 'monthly', faq: pricingFaq, software: true,
@@ -64,7 +64,7 @@ export const ROUTES: RouteMeta[] = [
   {
     path: '/contact', name: 'Request a demo', priority: 0.9, changefreq: 'monthly',
     title: `Request a Demo | ${SITE.name}`,
-    description: `See ${SITE.name} on your own traffic. Tell us about your messaging business and our team will reply within ${SITE.responseTime} with a tailored demo.`,
+    description: `See ${SITE.name} on your own traffic. Tell us about your messaging business and our team will reply within ${SITE.responseTime} to schedule a tailored demo.`,
   },
   {
     path: '/slides/overview', name: 'Company overview deck', priority: 0.5, changefreq: 'monthly',
@@ -74,7 +74,7 @@ export const ROUTES: RouteMeta[] = [
   {
     path: '/slides/sales', name: 'Sales deck', priority: 0.5, changefreq: 'monthly',
     title: `Why ${SITE.name} — Sales Deck`,
-    description: `Why messaging businesses choose ${SITE.name}: keep your margin, never lose a message, comply in every market, and switch in weeks.`,
+    description: `Explore ${SITE.name} licensing, routing, failover and sender controls, with an illustrative cost comparison and migration plan.`,
   },
   {
     path: '/privacy', name: 'Privacy policy', priority: 0.2, changefreq: 'yearly',
@@ -140,11 +140,11 @@ function software() {
     description: 'Self-hosted, carrier-grade SMPP and SMS gateway with routing, billing, compliance and an operator console for mobile operators, SMS aggregators and enterprises.',
     publisher: { '@id': ORG_ID },
     featureList: [
-      'SMPP 3.3, 3.4 and 5.0 client and server',
+      'SMPP 3.4 with 3.3 compatibility and limited 5.0 broadcast support',
       'REST and Jasmin-compatible HTTP APIs',
       'Least-cost, failover and number-portability routing',
       'Prepaid and postpaid billing, rate cards, invoices and refund rules',
-      'Store-and-forward delivery with no duplicate sends',
+      'Optional persistent queuing and delivery reports',
       'Sender-ID registry and regional compliance engine',
       'Fraud Shield against SMS pumping',
       'One-time passcode (verification) API',

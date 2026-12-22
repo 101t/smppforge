@@ -1,6 +1,5 @@
-import { Check, Minus } from 'lucide-react';
 import { Page } from '../components/Layout';
-import { Container, Section, SectionHead, ButtonLink, CheckList, PageHero, FaqSection, CtaBand } from '../components/ui';
+import { Container, Section, SectionHead, ButtonLink, CheckList, PageHero, FaqSection, CtaBand, MarkIcon } from '../components/ui';
 import { SavingsCalculator } from '../components/SavingsCalculator';
 import { pricingFaq } from '../content';
 import { SITE } from '../site';
@@ -33,10 +32,9 @@ const MATRIX: Row[] = [
   ['Roadmap input', false, false, true],
 ];
 
-function MatrixCell({ v }: { v: string | boolean }) {
-  if (v === true) return <Check className="mx-auto h-5 w-5 text-emerald-600" aria-label="Included" />;
-  if (v === false) return <Minus className="mx-auto h-5 w-5 text-ink-300" aria-label="Not included" />;
-  return <span className="text-ink-700">{v}</span>;
+function MatrixCell({ value }: { value: string | boolean }) {
+  if (typeof value === 'boolean') return <MarkIcon ok={value} label={value ? 'Included' : 'Not included'} />;
+  return <span className="text-ink-700">{value}</span>;
 }
 
 export default function Pricing() {
@@ -44,21 +42,20 @@ export default function Pricing() {
     <Page>
       <PageHero
         eyebrow="Pricing"
-        title={<>Simple licensing. <span className="text-gradient">No <span className="whitespace-nowrap">per-message</span> markup.</span></>}
-        lead={`${SITE.name} is licensed per deployment and quoted for your traffic, deployment model and support needs — so your costs stay flat while your volume grows.`}
+        title={<>Simple licensing. <span className="block text-gradient">No per-message markup.</span></>}
+        lead="We quote a license per deployment based on your traffic profile, infrastructure and support needs. You pay your carriers directly and manage your own hosting costs."
       />
 
-      <Section className="!pt-0">
+      <Section className="flow-root !pt-0">
         <Container className="-mt-10 sm:-mt-12">
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-3">
             {PLANS.map(p => (
-              <div key={p.name} className={`relative flex flex-col rounded-3xl p-8 ${p.featured ? 'bg-ink-950 text-white shadow-2xl shadow-brand-900/30 ring-2 ring-brand-500' : 'bg-white shadow-xl shadow-ink-900/5 ring-1 ring-ink-100'}`}>
-                {p.featured && <span className="absolute -top-3.5 left-8 rounded-full bg-brand-600 px-3 py-1 text-xs font-semibold text-white">Most popular</span>}
+              <div key={p.name} className={`relative flex min-w-0 flex-col rounded-3xl p-6 lg:p-8 ${p.featured ? 'bg-ink-950 text-white shadow-2xl shadow-brand-900/30 ring-2 ring-brand-500' : 'bg-white shadow-xl shadow-ink-900/5 ring-1 ring-ink-100'}`}>
                 <h2 className={`text-xl font-bold ${p.featured ? 'text-white' : 'text-ink-950'}`}>{p.name}</h2>
                 <p className={`mt-2 text-sm ${p.featured ? 'text-ink-300' : 'text-ink-600'}`}>{p.blurb}</p>
                 <div className={`mt-6 font-display text-2xl font-bold ${p.featured ? 'text-gradient' : 'text-gradient-light'}`}>{p.price}</div>
                 <CheckList dark={p.featured} className="mt-6 flex-1" items={p.items} />
-                <ButtonLink to={`/contact?plan=${p.plan}`} variant={p.featured ? 'primary' : 'secondary'} arrow className="mt-8 w-full">{p.cta}</ButtonLink>
+                <ButtonLink to={`/contact?plan=${p.plan}`} variant={p.featured ? 'primary' : 'secondary'} arrow className="mt-8 min-h-11 w-full text-center md:max-lg:px-2">{p.cta}</ButtonLink>
               </div>
             ))}
           </div>
@@ -69,20 +66,35 @@ export default function Pricing() {
       <Section tone="muted">
         <Container>
           <SectionHead eyebrow="Compare plans" title="What each plan includes" />
-          <div className="mt-12 overflow-x-auto rounded-3xl bg-white shadow-sm ring-1 ring-ink-100">
-            <table className="w-full min-w-[720px] text-sm">
+          <div className="mt-8 divide-y divide-ink-100 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-ink-100 md:hidden">
+            {MATRIX.map(([label, ...cells]) => (
+              <div key={label} className="px-3 py-4 sm:px-5">
+                <h3 className="mb-3 text-sm font-semibold text-ink-950">{label}</h3>
+                <dl className="grid grid-cols-3 gap-1 text-center text-xs sm:text-sm">
+                  {PLANS.map((plan, index) => (
+                    <div key={plan.name} className={`rounded-lg px-1 py-2 ${plan.featured ? 'bg-brand-50' : 'bg-ink-50'}`}>
+                      <dt className="font-semibold text-ink-800">{plan.name}</dt>
+                      <dd className="mt-1.5"><MatrixCell value={cells[index]} /></dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+          </div>
+          <div className="mt-12 hidden overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-ink-100 md:block">
+            <table className="w-full text-sm">
               <caption className="sr-only">Plan comparison</caption>
               <thead>
                 <tr className="border-b border-ink-100">
                   <th scope="col" className="p-5 text-left font-semibold text-ink-500">Feature</th>
-                  {PLANS.map(p => <th key={p.name} scope="col" className={`w-44 p-5 text-center font-semibold ${p.featured ? 'bg-brand-600 text-white' : 'text-ink-800'}`}>{p.name}</th>)}
+                  {PLANS.map(p => <th key={p.name} scope="col" className={`w-[21%] p-4 text-center font-semibold ${p.featured ? 'bg-brand-600 text-white' : 'text-ink-800'}`}>{p.name}</th>)}
                 </tr>
               </thead>
               <tbody>
                 {MATRIX.map(([label, ...cells]) => (
                   <tr key={label} className="border-b border-ink-50 last:border-0">
                     <th scope="row" className="p-5 text-left font-medium text-ink-800">{label}</th>
-                    {cells.map((c, i) => <td key={i} className={`p-5 text-center ${PLANS[i].featured ? 'bg-brand-50/50' : ''}`}><MatrixCell v={c} /></td>)}
+                    {cells.map((value, index) => <td key={PLANS[index].name} className={`p-4 text-center ${PLANS[index].featured ? 'bg-brand-50/50' : ''}`}><MatrixCell value={value} /></td>)}
                   </tr>
                 ))}
               </tbody>
@@ -93,8 +105,8 @@ export default function Pricing() {
 
       <Section>
         <Container>
-          <SectionHead eyebrow="Savings calculator" title="See what you keep by owning the platform"
-            lead="Compare the per-message markup of a hosted API with a flat license — at your volume." />
+          <SectionHead eyebrow="Cost comparison" title="Compare annual platform costs"
+            lead="Enter your message volume and hosted platform markup, then add an estimate for running your own gateway." />
           <div className="mt-14"><SavingsCalculator /></div>
         </Container>
       </Section>

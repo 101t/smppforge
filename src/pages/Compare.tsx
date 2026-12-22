@@ -30,7 +30,7 @@ export default function Compare() {
       <PageHero
         eyebrow="Compare"
         title={<>How {SITE.name} <span className="text-gradient">compares.</span></>}
-        lead="An honest look at the options: hosted messaging APIs, open-source gateways and commercial platforms — and where SMPP Forge fits."
+        lead="Compare hosting responsibilities, billing features and support models across hosted APIs, open-source gateways and commercial platforms."
         actions={<><ButtonLink to="/contact" size="lg" arrow>Request a demo</ButtonLink><ButtonLink to="/migrate-from-jasmin" size="lg" variant="ghost-dark">Migrating from Jasmin?</ButtonLink></>}
         aside={
           <div className="rounded-3xl bg-white/[0.04] p-6 ring-1 ring-white/10 backdrop-blur sm:p-8">
@@ -55,8 +55,8 @@ export default function Compare() {
 
       <Section id="cpaas">
         <Container>
-          <SectionHead eyebrow="Build, rent or own" title="Three ways to run SMS — one that lets you keep everything"
-            lead="Hosted APIs rent you convenience at a per-message price. Open source is free to download but expensive to finish. SMPP Forge is the finished product, licensed to run on your own infrastructure." />
+          <SectionHead eyebrow="Deployment models" title="Who runs the gateway and who sets the rates?"
+            lead="A hosted provider runs the infrastructure. An open-source gateway gives your team control over customization and maintenance. SMPP Forge combines self-hosting with commercial support. Features and contracts vary by provider." />
           <div className="mt-14 overflow-x-auto rounded-3xl bg-white shadow-sm ring-1 ring-ink-100">
             <table className="w-full min-w-[680px] text-left text-sm">
               <caption className="sr-only">Hosted SMS APIs, open-source gateways and {SITE.name} compared</caption>
@@ -86,7 +86,7 @@ export default function Compare() {
       <Section id="open-source" tone="muted">
         <Container>
           <SectionHead eyebrow="Open-source gateways" title={`${SITE.name} vs Jasmin vs Kannel`}
-            lead="Side by side with the two most widely deployed open-source SMS gateways, capability by capability." />
+            lead="Compare the features in each gateway and identify where your team would need another service or custom integration." />
 
           <div className="mx-auto mt-14 max-w-4xl rounded-3xl bg-white p-8 ring-1 ring-ink-100">
             <h3 className="text-lg font-bold text-ink-950">{total} capabilities at a glance</h3>
@@ -134,7 +134,7 @@ export default function Compare() {
               </tbody>
             </table>
           </div>
-          <div className="mt-8 text-center"><TextLink to="/migrate-from-jasmin">How to migrate from Jasmin in about five weeks</TextLink></div>
+          <div className="mt-8 text-center"><TextLink to="/migrate-from-jasmin">See an example migration plan for Jasmin</TextLink></div>
         </Container>
       </Section>
 

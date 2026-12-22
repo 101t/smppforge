@@ -11,14 +11,14 @@ interface Segment {
 const SEGMENTS: Segment[] = [
   {
     id: 'aggregators', icon: Network, name: 'SMS aggregators & wholesale hubs',
-    headline: 'Grow margin on every route, for every customer',
+    headline: 'Manage margins across customers and routes',
     challenge: 'Thin margins, dozens of carriers and hundreds of customers — each with its own prices, limits and expectations.',
-    how: `Onboard customers over SMPP or API in minutes, price them by country and network, route every message over the cheapest healthy carrier, and invoice them for exactly what they sent.`,
+    how: `Connect customers over SMPP or HTTP. Set destination rates, route traffic by cost and quality, and invoice by country.`,
     outcomes: [
-      'Higher margin per message with least-cost, quality-aware routing',
-      'Less churn — customers see delivery, prices and refund terms themselves',
-      'Fewer billing disputes: itemized invoices, and refund rules applied automatically',
-      'A new customer live in minutes, not days',
+      'Compare route cost and quality before choosing a carrier',
+      'Let customers see delivery, prices and refund terms themselves',
+      'Resolve billing questions with itemized invoices and refund rules',
+      'Set throughput limits and prices for each customer',
     ],
     tags: ['Least-cost routing', 'Rate cards', 'Refund rules', 'Customer portal', 'Bulk campaigns', 'Invoicing'],
   },
@@ -33,30 +33,30 @@ const SEGMENTS: Segment[] = [
       'Route ported numbers correctly from your national portability data',
       'Deploy inside your own core network — even fully isolated',
     ],
-    tags: ['Sender-ID registry', 'Fraud Shield', 'Number portability', 'Compliance engine', 'On-premise', 'SMPP 3.3 – 5.0'],
+    tags: ['Sender-ID registry', 'Fraud Shield', 'Number portability', 'Compliance engine', 'On-premise', 'SMPP 3.4'],
   },
   {
     id: 'enterprise', icon: Building2, name: 'Enterprises & SaaS platforms',
-    headline: 'Own the channel your customers trust most',
+    headline: 'Run passcodes and notifications on your own gateway',
     challenge: 'Passcodes, alerts and notifications are mission-critical — yet hosted APIs charge a markup on every one and hold your data.',
     how: 'Run messaging on your own infrastructure with your own carrier agreements. Developers use a modern API; finance sees exactly what each team or product costs.',
     outcomes: [
       'Stop paying a platform fee on every message as volume grows',
-      'Keep customer phone numbers and message data in-house',
-      'Automatic failover keeps passcodes flowing through carrier outages',
+      'Choose where to store customer numbers and message records',
+      'Set up alternate routes for time-sensitive passcodes',
       'Charge usage back to business units with rate cards and invoices',
     ],
     tags: ['REST API', 'Automatic failover', 'Analytics', 'Webhooks', 'Self-hosted'],
   },
   {
     id: 'regulated', icon: Landmark, name: 'Banks, fintech, healthcare & public sector',
-    headline: 'Compliance you can prove, not just promise',
+    headline: 'Review sender permissions and account activity',
     challenge: 'Regulators expect audit trails, consent records, data residency and protection against impersonation of your brand.',
-    how: 'Keep every message in your own environment, enforce consent and sender rules automatically, and show auditors who changed what, and when.',
+    how: 'Host the gateway in your chosen region, apply sender rules and record administrative changes for review.',
     outcomes: [
-      'Message data stays in your region, on your infrastructure',
+      'Choose the hosting region for message records',
       'Your brand protected from look-alike sender names',
-      'Consent, quiet hours and content rules applied by region',
+      'Configure UTC quiet hours and reload consent records after restarts',
       'Two-factor sign-in, roles and an audit trail of administrative changes',
     ],
     tags: ['Data residency', 'Audit trail', 'Opt-in checks', 'Two-factor sign-in', 'Flash alerts'],
@@ -67,8 +67,8 @@ const USE_CASES = [
   { icon: KeyRound, title: 'One-time passcodes', body: 'Send and check codes with two API calls, with automatic failover between carriers when seconds matter.' },
   { icon: BellRing, title: 'Transactional alerts', body: 'Payment confirmations, delivery updates and account notices your customers rely on.' },
   { icon: Megaphone, title: 'Marketing campaigns', body: 'Up to 100,000 messages per campaign — with opt-in checks and quiet hours by region.' },
-  { icon: CalendarClock, title: 'Reminders', body: 'Appointments, renewals and payments, scheduled to arrive at exactly the right moment.' },
-  { icon: Siren, title: 'Emergency alerts', body: 'Flash messages that appear on screen instantly, for safety and service-critical notices.' },
+  { icon: CalendarClock, title: 'Reminders', body: 'Schedule appointment, renewal and payment reminders.' },
+  { icon: Siren, title: 'Service alerts', body: 'Send flash messages to compatible devices for time-sensitive service notices.' },
   { icon: MessageSquare, title: 'Two-way messaging', body: 'Replies and inbound messages forwarded straight to your applications in real time.' },
 ];
 
@@ -77,8 +77,8 @@ export default function Solutions() {
     <Page>
       <PageHero
         eyebrow="Solutions"
-        title={<>Built for the businesses that <span className="text-gradient">keep the world texting.</span></>}
-        lead={`Whether you resell messaging, carry it or depend on it, ${SITE.name} gives you carrier-grade infrastructure you own — tuned to how your business makes money.`}
+        title={<>SMS for <span className="text-gradient">your business model.</span></>}
+        lead={`Explore how your team can use ${SITE.name} to sell messaging, manage carrier connections or deliver customer notifications.`}
         actions={
           <div className="flex flex-wrap gap-2">
             {SEGMENTS.map(s => (

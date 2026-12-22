@@ -23,7 +23,7 @@ const VOLUMES = ['Under 1M messages / month', '1M – 10M / month', '10M – 50M
 const INTERESTS = ['Platform demo', 'Evaluation plan', 'Business plan', 'Enterprise plan', 'Jasmin migration', 'Migration', 'Partnership', 'Other'];
 
 const NEXT = [
-  { t: 'We reply within one business day', d: 'A solutions engineer — not a bot — reads every request.' },
+  { t: 'We reply within one business day', d: 'A solutions engineer reviews your goals and suggests next steps.' },
   { t: 'Discovery call', d: '30 minutes on your traffic, destinations, carriers and goals.' },
   { t: 'Tailored demo', d: 'Routing, billing and compliance, configured for your business.' },
   { t: 'Guided evaluation', d: 'A proof of concept on your own traffic profile, with a deployment plan.' },
@@ -95,7 +95,7 @@ export default function Contact() {
               See {SITE.name} on <span className="text-gradient">your own traffic.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-200">
-              Tell us about your messaging business. We will come back within {SITE.responseTime} with a tailored demo and a deployment plan.
+              Tell us about your messaging business. We will reply within {SITE.responseTime} to arrange a demo around your traffic profile.
             </p>
 
             <h2 className="mt-12 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-400">What happens next</h2>
@@ -156,7 +156,7 @@ export default function Contact() {
             ) : (
               <form onSubmit={submit} className="rounded-3xl bg-white p-6 text-ink-900 shadow-2xl shadow-black/40 sm:p-10">
                 <h2 className="text-2xl font-bold">Request a demo</h2>
-                <p className="mt-1 text-sm text-ink-500">Takes under a minute. Fields marked * are required.</p>
+                <p className="mt-1 text-sm text-ink-500">Fields marked * are required.</p>
 
                 {status === 'error' && (
                   <div role="alert" className="mt-6 rounded-2xl bg-rose-50 p-4 text-sm text-rose-900 ring-1 ring-rose-200">
@@ -227,6 +227,7 @@ export default function Contact() {
                     <label htmlFor="f-message" className={label}>Tell us about your traffic and goals</label>
                     <textarea id="f-message" name="message" rows={4} value={form.message} onChange={set('message')} className={`${field} resize-y`}
                       placeholder="Destinations, peak traffic, current gateway or provider, deployment preference…" />
+                    <p className="mt-2 text-xs text-ink-500">Please leave out credentials, customer numbers and message content.</p>
                   </div>
                   <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
                     <label htmlFor="f-website">Website</label>
@@ -241,7 +242,7 @@ export default function Contact() {
                 </button>
                 <p className="mt-4 flex items-start justify-center gap-2 text-center text-xs leading-relaxed text-ink-500">
                   <ShieldCheck className="h-4 w-4 flex-shrink-0 text-ink-400" aria-hidden />
-                  <span>We use these details only to respond to your request. No spam, ever — see our <Link to="/privacy" className="underline hover:text-ink-800">privacy policy</Link>.</span>
+                  <span>We use these details only to respond to your request. See our <Link to="/privacy" className="underline hover:text-ink-800">privacy policy</Link>.</span>
                 </p>
               </form>
             )}

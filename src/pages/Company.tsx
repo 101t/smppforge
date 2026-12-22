@@ -5,10 +5,10 @@ import { senderRules } from '../content';
 import { SITE } from '../site';
 
 const VALUES = [
-  { icon: KeyRound, title: 'Ownership', body: 'Your platform, your data, your margins. We build software you control — not a toll booth every message must pass through.' },
-  { icon: ShieldCheck, title: 'Reliability first', body: 'Every message is money and trust. We design for the bad day: carrier outages, traffic spikes and restarts.' },
-  { icon: Eye, title: 'Radical transparency', body: 'A public roadmap, honest comparisons and clearly stated limits. You should know exactly what you are buying.' },
-  { icon: Scale, title: 'Compliance by design', body: 'Rules belong in the product, enforced on every message — not in a policy document nobody reads.' },
+  { icon: KeyRound, title: 'Ownership', body: 'You choose the infrastructure, carrier agreements and customer pricing. We license the gateway per deployment.' },
+  { icon: ShieldCheck, title: 'Reliability first', body: 'We build for carrier outages and traffic spikes with configurable failover and recovery options.' },
+  { icon: Eye, title: 'Product transparency', body: 'A public roadmap, honest comparisons and clearly stated limits. You should know exactly what you are buying.' },
+  { icon: Scale, title: 'Compliance by design', body: 'Your team can apply its sender approvals and traffic policies directly in the gateway.' },
 ];
 
 export default function Company() {
@@ -17,7 +17,7 @@ export default function Company() {
       <PageHero
         eyebrow="Company"
         title={<>Messaging infrastructure should belong to <span className="text-gradient">the businesses that run it.</span></>}
-        lead={`${SITE.name} builds carrier-grade SMS software for operators, aggregators and enterprises — software they run and control, without per-message tolls, lock-in or a patchwork of tools.`}
+        lead={`${SITE.name} builds self-hosted SMS gateway software for mobile operators, aggregators and enterprises. We support your team from evaluation through deployment.`}
       />
 
       <Section>
@@ -25,21 +25,20 @@ export default function Company() {
           <div>
             <p className="text-sm font-semibold text-brand-600">Our mission</p>
             <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-ink-950 sm:text-4xl">
-              Give every messaging business carrier-grade infrastructure <span className="text-gradient-light">it truly owns.</span>
+              Give operators control over <span className="text-gradient-light">routes and rates.</span>
             </h2>
           </div>
           <div className="space-y-5 text-lg leading-relaxed text-ink-700">
             <p>
-              SMS is still the one channel that reaches every phone, with nothing to install. Banks send passcodes over it,
-              hospitals send reminders, governments send alerts — and people read them within minutes.
+              A bank sending a login code needs a fast route. A retailer sending a campaign needs predictable costs.
+              An aggregator carrying both needs to understand what each route earns.
             </p>
             <p>
-              Yet the businesses that carry those messages have had two choices: rent a hosted platform that takes a cut of every
-              message, or assemble open-source parts and build billing, consoles and compliance themselves.
+              We built {SITE.name} so the same team can choose carriers, set customer prices and trace a delivery
+              report back to a charge.
             </p>
             <p>
-              We built {SITE.name} to be the third option: a complete platform — routing, billing, delivery, compliance and a
-              console — that runs on your infrastructure, under your brand, on your terms.
+              Our customers run the software in their own cloud or data center. We provide the gateway, updates and support.
             </p>
           </div>
         </Container>
@@ -58,14 +57,14 @@ export default function Company() {
         <DarkBackdrop />
         <Container className="relative grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <SectionHead dark align="left" eyebrow="Global by design" title={`Headquartered in ${SITE.hq.city}. Built for every market.`}
-              lead={`From ${SITE.hq.city}, we build for messaging businesses everywhere — tracking sender rules from the United States to Singapore, and supporting every alphabet your customers write in.`} />
+            <SectionHead dark align="left" eyebrow="Global by design" title={`Based in ${SITE.hq.city}.`}
+              lead={`Our software supports international routes, multilingual messages and customer rate cards by country and network.`} />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <StatTile dark value={String(senderRules.length)} label="Markets profiled" sub="Sender-name rules tracked" />
-            <StatTile dark value="3" label="SMPP versions" sub="3.3, 3.4 and 5.0" />
+            <StatTile dark value="3.4" label="Primary SMPP version" sub="With 3.3 compatibility" />
             <StatTile dark value="24×7" label="Enterprise support" sub="With response-time commitments" />
-            <StatTile dark value="1 day" label="Response time" sub="To every sales enquiry" />
+            <StatTile dark value="1" label="Business day" sub="For a sales response" />
           </div>
         </Container>
       </Section>

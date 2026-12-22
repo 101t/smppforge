@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Mail, MapPin, Menu, X } from 'lucide-react';
+import { Mail, MapPin, Menu, Play, X } from 'lucide-react';
 import { SITE } from '../site';
 import { Container } from './ui';
 
@@ -8,7 +8,7 @@ export function Brand({ dark = true }: { dark?: boolean }) {
   return (
     <Link to="/" className="flex items-center gap-2.5" aria-label={`${SITE.name} home`}>
       <img src="/smppforge-logo.svg" alt="" width={32} height={32} className="h-8 w-8" />
-      <span className={`font-display text-lg font-bold tracking-tight ${dark ? 'text-white' : 'text-ink-950'}`}>{SITE.name}</span>
+      <span className={`font-display text-base font-bold tracking-tight whitespace-nowrap min-[360px]:text-lg ${dark ? 'text-white' : 'text-ink-950'}`}>{SITE.name}</span>
     </Link>
   );
 }
@@ -24,12 +24,12 @@ const NAV = [
 
 export function SiteNav() {
   const [open, setOpen] = useState(false);
-  const { pathname } = useLocation();
-  useEffect(() => setOpen(false), [pathname]);
+  const { pathname, hash } = useLocation();
+  useEffect(() => setOpen(false), [pathname, hash]);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink-950/80 backdrop-blur-xl print:hidden">
-      <Container className="flex h-16 items-center justify-between gap-6">
+      <Container className="flex h-16 items-center justify-between gap-2 sm:gap-6">
         <Brand />
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {NAV.map(n => (
@@ -40,8 +40,8 @@ export function SiteNav() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Link to="/contact" className="hidden rounded-lg px-3 py-2 text-sm font-medium text-ink-200 hover:text-white sm:inline-block">Contact sales</Link>
-          <Link to="/contact" className="whitespace-nowrap rounded-xl bg-brand-600 px-3.5 py-2 text-sm font-semibold text-white shadow-lg shadow-brand-600/30 transition-colors hover:bg-brand-500 sm:px-4">
+          <Link to="/#videos" className="hidden items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-ink-200 hover:text-white sm:inline-flex"><Play aria-hidden className="size-3.5 fill-current" />Videos</Link>
+          <Link to="/contact" className="whitespace-nowrap rounded-xl bg-brand-600 px-2 py-2 text-sm font-semibold text-white shadow-lg shadow-brand-600/30 transition-colors hover:bg-brand-500 min-[360px]:px-3.5 sm:px-4">
             <span className="max-[399px]:hidden">Request a demo</span><span className="min-[400px]:hidden">Get a demo</span>
           </Link>
           <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} aria-controls="mobile-nav"
@@ -52,7 +52,7 @@ export function SiteNav() {
         </div>
       </Container>
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-white/10 bg-ink-950 lg:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-ink-950 lg:hidden">
           <Container className="grid gap-1 py-4">
             {NAV.map(n => (
               <NavLink key={n.to} to={n.to}
@@ -60,6 +60,7 @@ export function SiteNav() {
                 {n.label}
               </NavLink>
             ))}
+            <Link to="/#videos" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base font-medium text-ink-200 hover:bg-white/5">Product videos</Link>
             <Link to="/migrate-from-jasmin" className="rounded-lg px-3 py-3 text-base font-medium text-ink-200 hover:bg-white/5 hover:text-white">Migrate from Jasmin</Link>
             <Link to="/contact" className="mt-2 rounded-xl bg-brand-600 px-4 py-3 text-center text-base font-semibold text-white">Request a demo</Link>
           </Container>

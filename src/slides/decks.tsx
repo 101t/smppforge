@@ -153,7 +153,7 @@ const sales: Slide[] = [
   {
     title: 'Own your SMS business', dark: true,
     body: <Cover kicker="Why SMPP Forge" title={<>Own your <span className="text-gradient">SMS business.</span></>}
-      lead="The software that lets you run a professional text-messaging service — on your own terms, with no fee on every message." />,
+      lead="The software that lets you run a professional text-messaging service — on your own terms, with no per-message platform fee." />,
   },
   {
     title: 'Texts still run the world',
@@ -193,41 +193,41 @@ const sales: Slide[] = [
       <Head kicker="What it does" title="Six jobs, done automatically." />
       <Cards cols={3}>
         <Card icon={Users} title="Connects your customers">They send from their apps, websites or the portal.</Card>
-        <Card icon={Route} title="Finds the best route">The cheapest network that delivers well, every time.</Card>
+        <Card icon={Route} title="Selects a carrier">Weighs carrier costs and delivery quality.</Card>
         <Card icon={Receipt} title="Bills automatically">Charges each text, prepares invoices, handles refunds.</Card>
-        <Card icon={PackageCheck} title="Never loses a text">Saved the moment it arrives, delivered once.</Card>
-        <Card icon={ShieldCheck} title="Keeps you compliant">Blocks fake senders, respects consent and quiet hours.</Card>
-        <Card icon={ChartColumn} title="Shows you everything">Live traffic, delivery, revenue and profit.</Card>
+        <Card icon={PackageCheck} title="Tracks delivery">Follows carrier receipts and message expiry.</Card>
+        <Card icon={ShieldCheck} title="Applies your policies">Checks approved senders and loaded consent records.</Card>
+        <Card icon={ChartColumn} title="Reports on performance">Traffic, delivery, revenue and margin.</Card>
       </Cards>
     </>,
   },
   {
     title: 'Where the money is', dark: true,
     body: <>
-      <Head kicker="The economics" title={<>Keep the margin <Grad>you’re paying away today.</Grad></>}
+      <Head kicker="The economics" title={<>How platform fees <Grad>add up at scale.</Grad></>}
         lead="A hosted platform’s fee of half a cent per text looks small — until you multiply it by your volume." />
       <div className="my-auto grid grid-cols-3 s-gap">
         {[1_000_000, 10_000_000, 50_000_000].map(v => (
           <div key={v} className="s-card bg-white/[0.05] ring-1 ring-white/10">
             <div className="s-small text-ink-300">{(v / 1_000_000).toLocaleString('en-US')} million texts a month</div>
             <div className="s-num mt-[1cqw] text-gradient">{usd(v * 0.005 * 12)}</div>
-            <div className="s-small mt-[0.6cqw] text-ink-300">in platform fees a year, kept by you</div>
+            <div className="s-small mt-[0.6cqw] text-ink-300">in annual hosted platform fees</div>
           </div>
         ))}
       </div>
-      <p className="s-small mt-[1.4cqw] text-ink-400">Illustrative, at $0.005 per message. Carrier costs apply either way — compare with your license quote.</p>
+      <p className="s-small mt-[1.4cqw] text-ink-400">Illustrative, at $0.005 per message. Compare with license, hosting and operating costs. Carrier charges apply in either model.</p>
     </>,
   },
   {
-    title: 'Built so nothing goes wrong',
+    title: 'Handling outages',
     body: <>
-      <Head kicker="Reliability" title="Built so nothing slips through the cracks."
-        lead="Every text is money and trust. These four promises hold even when a network fails or a server restarts." />
+      <Head kicker="Reliability" title="What happens when a carrier fails?"
+        lead="Test your failover and refund policies with a sample of your own traffic." />
       <Cards cols={4}>
-        <Card icon={PackageCheck} title="Saved instantly">Each text is stored the moment it arrives.</Card>
-        <Card icon={Repeat} title="Rerouted automatically">If a network fails, the next one takes over.</Card>
-        <Card icon={Copy} title="Sent once, never twice">No duplicate texts — even after a restart.</Card>
-        <Card icon={Scale} title="Refunded exactly once">By your rules, and shown on the invoice.</Card>
+        <Card icon={PackageCheck} title="Queue messages">Enable storage to preserve queued traffic.</Card>
+        <Card icon={Repeat} title="Try a backup route">Set an alternate carrier for failed sends.</Card>
+        <Card icon={Copy} title="Check receipts">Review uncertain sends before retrying.</Card>
+        <Card icon={Scale} title="Apply refunds">Reconcile eligible credits on the invoice.</Card>
       </Cards>
     </>,
   },
@@ -238,7 +238,7 @@ const sales: Slide[] = [
       <Cards cols={3}>
         <Card icon={Network} title="Text resellers & aggregators">Sell messaging to hundreds of business customers.</Card>
         <Card icon={RadioTower} title="Mobile operators">Earn from — and protect — business traffic.</Card>
-        <Card icon={Landmark} title="Banks & fintech">Login codes and alerts that must always arrive.</Card>
+        <Card icon={Landmark} title="Banks & fintech">Time-sensitive login codes and alerts.</Card>
         <Card icon={HeartPulse} title="Healthcare">Appointment reminders that cut no-shows.</Card>
         <Card icon={ShoppingCart} title="Online businesses">Order, delivery and marketing messages.</Card>
         <Card icon={Flag} title="Government">Citizen notices and emergency alerts.</Card>
@@ -248,7 +248,7 @@ const sales: Slide[] = [
   {
     title: 'Why choose SMPP Forge',
     body: <>
-      <Head kicker="The choice" title={<>The best of both worlds. <Grad>No trade-offs.</Grad></>} />
+      <Head kicker="The choice" title={<>Compare <Grad>deployment models.</Grad></>} />
       <div className="my-auto overflow-hidden rounded-[1.2cqw] ring-1 ring-ink-100">
         <table className="w-full s-small">
           <thead>
@@ -274,10 +274,10 @@ const sales: Slide[] = [
     </>,
   },
   {
-    title: 'Switching is easy', dark: true,
+    title: 'Migration plan', dark: true,
     body: <>
-      <Head kicker="Getting started" title={<>Live in about <Grad>five weeks.</Grad></>}
-        lead="Run it next to what you have today and move over step by step. Already on Jasmin? Your customers won’t notice the switch." />
+      <Head kicker="Getting started" title={<>An example <Grad>five-week rollout.</Grad></>}
+        lead="Test your current interfaces and custom scripts. Adjust the timeline for your carrier approvals." />
       <div className="my-auto grid grid-cols-4 s-gap">
         {[
           ['Week 1', 'Try it', 'Set up and test safely — no real texts sent.'],
@@ -300,7 +300,7 @@ const sales: Slide[] = [
   {
     title: 'Simple plans',
     body: <>
-      <Head kicker="Plans" title="Simple licensing. No fee on every message." />
+      <Head kicker="Plans" title="Licensing per deployment. No platform markup." />
       <div className="my-auto grid grid-cols-3 s-gap">
         {[
           { t: 'Evaluation', p: 'Guided trial', items: ['Try it on your traffic', 'Safe test mode', 'An engineer alongside you'] },
@@ -352,7 +352,7 @@ const overview: Slide[] = [
       <p className="my-auto font-display text-[3.4cqw] font-semibold leading-[1.25] tracking-tight text-ink-950">
         “{SITE.name} lets any business run its own professional text-messaging service —
         <span className="text-gradient-light"> connecting customers, choosing the best mobile network, billing every message
-        and following the rules in every country</span> — on servers it controls.”
+        and applying sender policies by market</span> — on servers it controls.”
       </p>
     </>,
   },
@@ -362,7 +362,7 @@ const overview: Slide[] = [
       <Head kicker="Why now" title="Three shifts are changing business texting." />
       <Cards cols={3}>
         <Card icon={KeyRound} title="Texting is mission-critical">Login codes, payments and alerts depend on texts arriving — every time.</Card>
-        <Card icon={ShieldCheck} title="Rules are getting stricter">Spain, India, Singapore and Australia now require registered sender names.</Card>
+        <Card icon={ShieldCheck} title="Rules are getting stricter">Sender registration processes differ by carrier and market.</Card>
         <Card icon={Coins} title="Platform fees keep adding up">Growing businesses want to own their margin, data and customer relationships.</Card>
       </Cards>
     </>,
@@ -381,17 +381,17 @@ const overview: Slide[] = [
       <Head kicker="The product" title="Five jobs, one product." lead="Everything a messaging business needs, without stitching tools together." />
       <Cards cols={5}>
         <Card icon={Plug} title="Connect">Customers send by app, website or direct link.</Card>
-        <Card icon={Route} title="Route">The best network for every number.</Card>
+        <Card icon={Route} title="Route">Select carriers by cost and quality.</Card>
         <Card icon={Receipt} title="Bill">Prices, charges, invoices and refunds.</Card>
         <Card icon={ShieldCheck} title="Protect">Fake senders blocked, rules enforced.</Card>
-        <Card icon={ChartColumn} title="Report">Traffic, delivery and profit, live.</Card>
+        <Card icon={ChartColumn} title="Report">Traffic, delivery and margin.</Card>
       </Cards>
     </>,
   },
   {
     title: 'Built for trust',
     body: <>
-      <Head kicker="Trust" title="Your data never leaves your hands." lead="SMPP Forge runs on your servers. We never see your texts, your customers or their phone numbers." />
+      <Head kicker="Trust" title="Choose where your gateway runs." lead="Review access to stored records and the data shared with your carriers and connected services." />
       <Cards cols={4}>
         <Card icon={Server} title="Your servers">Your cloud or your data center.</Card>
         <Card icon={EyeOff} title="Private by default">Phone numbers hidden in logs.</Card>
@@ -403,7 +403,7 @@ const overview: Slide[] = [
   {
     title: 'Rules in every market',
     body: <>
-      <Head kicker="Compliance" title="Every country has its own texting rules." lead="We track them, so our customers don’t get blocked — or fined." />
+      <Head kicker="Compliance" title="Every country has its own texting rules." lead="Check your carrier’s current requirements before launch. Examples reflect September 2026 guidance." />
       <div className="my-auto grid grid-cols-4 gap-[1cqw]">
         {senderRules.map(r => (
           <div key={r.market} className="rounded-[1cqw] bg-ink-50 px-[1.4cqw] py-[1.1cqw] ring-1 ring-ink-100">
@@ -419,7 +419,7 @@ const overview: Slide[] = [
     body: <>
       <Head kicker="Deployment" title={<>Runs wherever <Grad>our customers need it.</Grad></>} />
       <Cards cols={3}>
-        <Card icon={Cloud} title="Amazon Web Services">In the customer’s own account and region. Marketplace listing coming soon.</Card>
+        <Card icon={Cloud} title="Amazon Web Services">In the customer’s own account and region. Direct licensing available.</Card>
         <Card icon={Building} title="Private cloud">Any cloud provider the customer already trusts.</Card>
         <Card icon={Server} title="On-premise">Inside their own data center — even fully isolated.</Card>
       </Cards>
@@ -447,7 +447,7 @@ const overview: Slide[] = [
           <ul className="mt-[1.2cqw] space-y-[0.6cqw]">{roadmap.available.slice(0, 6).map(r => <li key={r} className="s-body text-ink-700">• {r}</li>)}</ul>
         </div>
         <div className="s-card bg-amber-50 ring-1 ring-amber-100">
-          <div className="flex items-center gap-[0.8cqw] s-lead font-bold text-amber-700"><Clock className="h-[2cqw] w-[2cqw]" aria-hidden />Coming next</div>
+          <div className="flex items-center gap-[0.8cqw] s-lead font-bold text-amber-700"><Clock className="h-[2cqw] w-[2cqw]" aria-hidden />Planned</div>
           <ul className="mt-[1.2cqw] space-y-[0.6cqw]">{roadmap.next.slice(0, 6).map(r => <li key={r} className="s-body text-ink-700">• {r}</li>)}</ul>
         </div>
       </div>
@@ -457,7 +457,7 @@ const overview: Slide[] = [
     title: 'How we work',
     body: <>
       <Head kicker="Business model" title={<>Licensed per deployment — <Grad>not per message.</Grad></>}
-        lead="Customers pay a predictable license and choose their level of support. Their costs stay flat while their volume grows." />
+        lead="Customers pay a predictable license and choose their level of support. Carrier costs and hosting are separate." />
       <Cards cols={3}>
         <Card icon={PackageCheck} title="1 · Evaluate">A guided trial on the customer’s own traffic.</Card>
         <Card icon={Receipt} title="2 · License">An annual license for each deployment.</Card>
