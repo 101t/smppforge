@@ -194,7 +194,7 @@ const sales: Slide[] = [
       <Cards cols={3}>
         <Card icon={Users} title="Connects your customers">They send from their apps, websites or the portal.</Card>
         <Card icon={Route} title="Finds the best route">The cheapest network that delivers well, every time.</Card>
-        <Card icon={Receipt} title="Bills automatically">Charges each text, sends invoices, handles refunds.</Card>
+        <Card icon={Receipt} title="Bills automatically">Charges each text, prepares invoices, handles refunds.</Card>
         <Card icon={PackageCheck} title="Never loses a text">Saved the moment it arrives, delivered once.</Card>
         <Card icon={ShieldCheck} title="Keeps you compliant">Blocks fake senders, respects consent and quiet hours.</Card>
         <Card icon={ChartColumn} title="Shows you everything">Live traffic, delivery, revenue and profit.</Card>
@@ -227,7 +227,7 @@ const sales: Slide[] = [
         <Card icon={PackageCheck} title="Saved instantly">Each text is stored the moment it arrives.</Card>
         <Card icon={Repeat} title="Rerouted automatically">If a network fails, the next one takes over.</Card>
         <Card icon={Copy} title="Sent once, never twice">No duplicate texts — even after a restart.</Card>
-        <Card icon={Scale} title="Refunded exactly once">Balances and invoices always add up.</Card>
+        <Card icon={Scale} title="Refunded exactly once">By your rules, and shown on the invoice.</Card>
       </Cards>
     </>,
   },
@@ -382,7 +382,7 @@ const overview: Slide[] = [
       <Cards cols={5}>
         <Card icon={Plug} title="Connect">Customers send by app, website or direct link.</Card>
         <Card icon={Route} title="Route">The best network for every number.</Card>
-        <Card icon={Receipt} title="Bill">Prices, invoices and refunds — automatic.</Card>
+        <Card icon={Receipt} title="Bill">Prices, charges, invoices and refunds.</Card>
         <Card icon={ShieldCheck} title="Protect">Fake senders blocked, rules enforced.</Card>
         <Card icon={ChartColumn} title="Report">Traffic, delivery and profit, live.</Card>
       </Cards>
@@ -396,7 +396,7 @@ const overview: Slide[] = [
         <Card icon={Server} title="Your servers">Your cloud or your data center.</Card>
         <Card icon={EyeOff} title="Private by default">Phone numbers hidden in logs.</Card>
         <Card icon={Lock} title="Secure sign-in">Two-step sign-in and roles.</Card>
-        <Card icon={History} title="Full history">Every change recorded.</Card>
+        <Card icon={History} title="Audit trail">Who changed what, and when.</Card>
       </Cards>
     </>,
   },
@@ -448,7 +448,7 @@ const overview: Slide[] = [
         </div>
         <div className="s-card bg-amber-50 ring-1 ring-amber-100">
           <div className="flex items-center gap-[0.8cqw] s-lead font-bold text-amber-700"><Clock className="h-[2cqw] w-[2cqw]" aria-hidden />Coming next</div>
-          <ul className="mt-[1.2cqw] space-y-[0.6cqw]">{roadmap.next.map(r => <li key={r} className="s-body text-ink-700">• {r}</li>)}</ul>
+          <ul className="mt-[1.2cqw] space-y-[0.6cqw]">{roadmap.next.slice(0, 6).map(r => <li key={r} className="s-body text-ink-700">• {r}</li>)}</ul>
         </div>
       </div>
     </>,

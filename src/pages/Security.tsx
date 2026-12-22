@@ -1,5 +1,5 @@
 import {
-  Server, EyeOff, MapPinned, KeyRound, UserCheck, ShieldAlert, History, Lock, Webhook, Ban, UserX, Gauge, Gavel, ShieldCheck,
+  Server, EyeOff, MapPinned, KeyRound, UserCheck, ShieldAlert, History, Lock, Webhook, Ban, UserX, Radar, Gavel, ShieldCheck,
 } from 'lucide-react';
 import { Page } from '../components/Layout';
 import { Container, Section, SectionHead, ButtonLink, FeatureCard, CheckList, StatTile, PageHero, CtaBand } from '../components/ui';
@@ -17,19 +17,19 @@ const CONTROLS = [
   { icon: KeyRound, title: 'Two-factor sign-in', body: 'Authenticator-app verification for every console user, with backup codes.' },
   { icon: UserCheck, title: 'Role-based access', body: 'Administrators and customers see and change only what their role allows.' },
   { icon: ShieldAlert, title: 'IP allowlists & rate limits', body: 'Restrict access by network, per account, and slow down abusive clients automatically.' },
-  { icon: History, title: 'Complete audit trail', body: 'Every administrative change is recorded — who made it, what changed and when.' },
-  { icon: Lock, title: 'Encrypted connections', body: 'Encrypted SMPP sessions, with optional certificate-based authentication on both sides.' },
-  { icon: Webhook, title: 'Signed notifications', body: 'Every webhook is signed, so your systems can verify it really came from your gateway.' },
+  { icon: History, title: 'Audit trail', body: 'Changes made in the console and API are recorded — who made them, what changed and when.' },
+  { icon: Lock, title: 'Encrypted connections', body: 'Put the console, API and SMPP behind your own TLS proxy or VPN. SMPP encryption built into the gateway is on our roadmap.' },
+  { icon: Webhook, title: 'Signed notifications', body: 'Webhooks are signed with your secret, so your systems can verify it really came from your gateway.' },
   { icon: Ban, title: 'Callback protection', body: 'Callback addresses are checked, so they cannot be abused to reach your internal network.' },
   { icon: UserX, title: 'Instant suspension', body: 'Suspend a customer or a whole customer group in one click; access stops immediately.' },
-  { icon: Gauge, title: 'Fair-use throughput', body: 'Per-account message-rate limits stop one customer’s burst from affecting everyone else.' },
+  { icon: Radar, title: 'Fraud Shield', body: 'Limits per number, range and country, plus passcode conversion checks, stop SMS pumping before you pay for it.' },
 ];
 
 const REGULATIONS = [
   { name: 'GDPR', where: 'European Union', how: 'Data minimization, regional hosting, access control and audit trails.' },
-  { name: 'TCPA & CTIA guidelines', where: 'United States', how: 'Consent records, quiet hours and numeric-sender enforcement.' },
-  { name: 'CASL', where: 'Canada', how: 'Consent tracking for commercial electronic messages.' },
-  { name: 'KVKK & İYS', where: 'Türkiye', how: 'Consent checks and registered, brand-matched sender names.' },
+  { name: 'TCPA & CTIA guidelines', where: 'United States', how: 'Opt-in checks, quiet hours and numeric-sender enforcement.' },
+  { name: 'CASL', where: 'Canada', how: 'Opt-in checks for commercial electronic messages.' },
+  { name: 'KVKK & İYS', where: 'Türkiye', how: 'Opt-in checks and registered, brand-matched sender names.' },
   { name: 'TRAI DLT', where: 'India', how: 'Registered sender headers enforced per destination.' },
   { name: 'SSIR', where: 'Singapore', how: 'Only registered sender names reach Singapore numbers.' },
 ];
@@ -71,7 +71,7 @@ export default function Security() {
       <PageHero
         eyebrow="Security & compliance"
         title={<>Security and compliance, <span className="text-gradient">built into every message.</span></>}
-        lead="Your messages, your customers’ phone numbers and your brand are worth protecting. SMPP Forge enforces the rules on every path — API, SMPP, portal and bulk — and keeps the evidence."
+        lead="Your messages, your customers’ phone numbers and your brand are worth protecting. SMPP Forge enforces the rules on every path — API, SMPP, portal and bulk — and records what was refused and why."
         actions={<><ButtonLink to="/contact" size="lg" arrow>Talk to our team</ButtonLink><ButtonLink href="#markets" size="lg" variant="ghost-dark">Sender rules by market</ButtonLink></>}
         aside={<TrustPanel />}
       />
@@ -104,12 +104,13 @@ export default function Security() {
             <CheckList className="mt-8" items={[
               'A sender-name registry that locks each name to its verified owner and approved countries',
               'Look-alike protection — case, separators and digit swaps are caught, so “ACM3 BANK” cannot pass for “ACME Bank”',
-              'Consent and opt-in records by region for commercial traffic',
-              'Quiet hours that hold marketing outside permitted times',
+              'Opt-in checks by region, against the consent you load',
+              'Quiet hours by region, set in UTC, that refuse messages outside permitted times',
               'Content rules and number blocklists, by region',
               'Numeric-only destinations such as the United States enforced automatically',
               'The same rules on every path — API, SMPP, portal and bulk',
             ]} />
+            <p className="mt-6 text-sm leading-relaxed text-ink-500">Opt-in, quiet-hour and content rules are loaded through the API, and today must be loaded again after a restart. Permanent storage is on our roadmap. Sender names and blocklists are stored permanently.</p>
           </div>
           <div className="rounded-3xl bg-ink-50 p-6 ring-1 ring-ink-100 sm:p-10">
             <ComplianceCard />

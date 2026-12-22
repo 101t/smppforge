@@ -108,9 +108,10 @@ export default function Platform() {
       <Block id="connect" eyebrow="Connect" title="Let customers connect any way they like"
         lead="Aggregators connect over SMPP. Developers call a modern API. Business users click Send in a portal. One platform serves all three — with the same rules for each."
         points={[
-          'SMPP versions 3.3, 3.4 and 5.0, with encrypted connections available',
+          'SMPP versions 3.3, 3.4 and 5.0',
           'A modern REST API with interactive documentation',
           'Jasmin-compatible HTTP API, so existing integrations keep working',
+          'A verification API that sends and checks one-time passcodes',
           'A web portal for sending, history and account self-service',
           'Per-customer throughput limits, IP allowlists and message-type permissions',
         ]}
@@ -132,7 +133,9 @@ export default function Platform() {
           'Lookups run on a strict time budget, so a slow provider never holds a message',
         ]}
         aside={<Panel label="Live route selection"><RouteCard /><p className="mt-4 text-sm text-ink-300">The cheapest carrier is offline, so traffic goes to the next-best route automatically — and comes back when it recovers.</p></Panel>}
-      />
+      >
+        <div className="mt-8"><TextLink to="/#videos">Watch the 12-minute routing tutorial</TextLink></div>
+      </Block>
 
       <Block id="deliver" eyebrow="Deliver" title="Delivery you can promise your customers"
         lead="Messages are accepted instantly, stored safely and delivered at each carrier’s pace. Outages, throttling and restarts are handled for you — invisibly."
@@ -159,8 +162,8 @@ export default function Platform() {
         }
       />
 
-      <Block id="bill" tone="muted" reverse eyebrow="Bill" title="Billing that runs itself"
-        lead="Price customers your way, charge every message exactly and invoice automatically. Finance gets numbers it can trust; customers get transparency they appreciate."
+      <Block id="bill" tone="muted" reverse eyebrow="Bill" title="Billing you can trust to the last message"
+        lead="Price customers your way, charge every message exactly and invoice from what was actually sent. Finance gets numbers it can trust; customers get transparency they appreciate."
         points={[
           'Prepaid balances and postpaid credit limits, per customer',
           'Rate cards by country and network, with customer-specific prices',
@@ -169,7 +172,7 @@ export default function Platform() {
           'Refund rules for rejected, undelivered or expired messages, with an optional hold window',
           'Invoices itemized by country and emailed to customers; low-balance alerts and top-up receipts',
         ]}
-        aside={<Panel label="Automatic invoicing"><InvoiceCard /><p className="mt-4 text-sm text-ink-300">One line per destination country, refunds applied exactly once, ready to send.</p></Panel>}
+        aside={<Panel label="Itemized invoicing"><InvoiceCard /><p className="mt-4 text-sm text-ink-300">One line per destination country, refunds applied exactly once, ready to send.</p></Panel>}
       />
 
       <Block id="protect" eyebrow="Protect" title="Compliance and security on every message"
@@ -177,9 +180,10 @@ export default function Platform() {
         points={[
           'Sender-name registry that locks each name to its verified owner and approved countries',
           'Look-alike detection, so near-copies of a registered brand are caught',
-          'Consent and opt-in rules, quiet hours and content rules by region',
+          'Opt-in checks, quiet hours and content rules by region',
+          'Fraud Shield: limits per number, range and country, passcode conversion checks and alerts that stop SMS pumping',
           'Number blocklists and numeric-only destinations enforced before a carrier sees the message',
-          'Two-factor sign-in, roles, IP allowlists and a complete audit trail',
+          'Two-factor sign-in, roles, IP allowlists and an audit trail',
         ]}
         aside={<div className="space-y-4"><ComplianceCard /><div className="rounded-2xl bg-ink-50 p-6 ring-1 ring-ink-100"><p className="text-sm text-ink-600">Regulators from Spain to Singapore now require registered sender names. See how each market works and how {SITE.name} enforces it.</p><div className="mt-4"><TextLink to="/security">Security & compliance</TextLink></div></div></div>}
       />
@@ -187,7 +191,7 @@ export default function Platform() {
       <Section id="insights" tone="muted">
         <Container>
           <SectionHead eyebrow="Insights" title="Know exactly how your business is performing"
-            lead="Live dashboards and scheduled reports answer the questions operations, finance and sales ask every day." />
+            lead="Live dashboards and on-demand reports answer the questions operations, finance and sales ask every day." />
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { icon: ChartColumn, title: 'Traffic & throughput', body: 'Volumes by hour, day and customer, as it happens.' },
@@ -195,9 +199,9 @@ export default function Platform() {
               { icon: ChartPie, title: 'Revenue & margin', body: 'What you charged, what carriers cost, what you kept.' },
               { icon: MapPinned, title: 'Destinations', body: 'Where your traffic goes, country by country.' },
               { icon: Clock3, title: 'Peak hours', body: 'Heatmaps of when your customers send the most.' },
-              { icon: FileSpreadsheet, title: 'Scheduled reports', body: 'CSV and PDF reports for finance and customers.' },
+              { icon: FileSpreadsheet, title: 'Reports on demand', body: 'CSV reports on revenue, margin and carrier performance.' },
               { icon: SearchCheck, title: 'Message search', body: 'Find any message by your ID or the carrier’s.' },
-              { icon: History, title: 'Audit trail', body: 'Every administrative change, who made it and when.' },
+              { icon: History, title: 'Audit trail', body: 'Administrative changes, who made them and when.' },
             ].map(({ icon, title, body }) => (
               <div key={title} className="rounded-2xl bg-white p-6 ring-1 ring-ink-100">
                 <IconBadge icon={icon} />
@@ -214,14 +218,16 @@ export default function Platform() {
         <Container className="relative grid items-center gap-14 lg:grid-cols-[0.75fr_1.25fr]">
           <div>
             <SectionHead dark align="left" eyebrow="Operate" title="Built for the team that runs it"
-              lead="A console with more than 30 screens covers customers, carriers, routes, prices, compliance and reports — no command line required." />
+              lead="A console with more than 30 screens covers customers, carriers, routes, prices, sender names, fraud rules and reports — no command line required." />
             <CheckList dark className="mt-8" items={[
               'Administrator and customer roles, with two-factor sign-in',
               'Suspend an account or a whole customer group in one click',
-              'A scriptable command line and a full API for automation',
+              'A full API for automation',
+              'A standby server that takes over if the active one stops',
               'Health checks and metrics that plug into your monitoring',
               'A built-in carrier simulator to test changes safely',
             ]} />
+            <div className="mt-8"><TextLink dark to="/#videos">Watch the full console tour</TextLink></div>
           </div>
           <ConsoleMock />
         </Container>

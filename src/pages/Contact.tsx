@@ -143,6 +143,7 @@ export default function Contact() {
                 <div className="mt-8 rounded-2xl bg-ink-50 p-5 text-left ring-1 ring-ink-100">
                   <div className="text-sm font-semibold text-ink-900">While you wait</div>
                   <ul className="mt-3 space-y-2">
+                    <li><TextLink to="/#videos">Watch the two-minute film or the full product tour</TextLink></li>
                     <li><TextLink to="/slides/sales">Flip through the 5-minute sales deck</TextLink></li>
                     <li><TextLink to="/compare">See how we compare</TextLink></li>
                     <li><TextLink to="/platform">Explore the platform</TextLink></li>

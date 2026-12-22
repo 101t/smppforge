@@ -6,8 +6,8 @@ import { SITE } from '../site';
 
 const SAME = [
   { icon: CodeXml, title: 'Your customers’ integrations', body: 'The Jasmin HTTP endpoints for sending, balance and rate queries keep working, unchanged.' },
-  { icon: SquareTerminal, title: 'Your team’s runbooks', body: 'Familiar command-line operations for users, groups, connectors, routes, filters and interceptors.' },
-  { icon: GitBranch, title: 'Your configuration model', body: 'Users and groups, outbound and inbound routes, filters and interceptors map one to one.' },
+  { icon: SquareTerminal, title: 'Your team’s know-how', body: 'Familiar commands for users, groups, connectors, routes and filters, plus a console for permanent changes.' },
+  { icon: GitBranch, title: 'Your configuration model', body: 'Users and groups, outbound and inbound routes, and filters map one to one.' },
   { icon: Network, title: 'Your connections', body: 'Standard SMPP everywhere: customers re-point their connections and carriers see an ordinary client.' },
 ];
 
@@ -18,14 +18,15 @@ const GAINS = [
   'A sender-ID registry and regional compliance engine',
   'Number-portability routing with a local ported-number database',
   'Store-and-forward delivery that never sends a message twice',
-  'Two-factor sign-in and a complete audit trail',
+  'Fraud Shield against SMS pumping, and a one-time passcode API',
+  'Two-factor sign-in and an audit trail',
   'SMPP 3.3 and 5.0 alongside 3.4, and a modern REST API',
   'Durable bulk campaigns of up to 100,000 messages',
   'Vendor support with response-time commitments',
 ];
 
 const PLAN = [
-  { when: 'Week 1', what: 'Evaluate', detail: 'Install, import users and routes, and test everything against the built-in carrier simulator.' },
+  { when: 'Week 1', what: 'Evaluate', detail: 'Install, set up users and routes, and test everything against the built-in carrier simulator.' },
   { when: 'Weeks 2–4', what: 'Run in parallel', detail: 'Shift a share of live traffic and compare delivery, speed and billing side by side.' },
   { when: 'Week 5', what: 'Cut over', detail: 'Move the remaining connections and routes, with monitoring in place.' },
   { when: 'Ongoing', what: 'Optimize', detail: 'Tune least-cost and failover routing against real delivery data.' },
@@ -33,8 +34,8 @@ const PLAN = [
 
 const CHECKS = [
   ['HTTP send, balance and rate API', 'Unchanged'],
-  ['Command-line operations', 'Unchanged'],
-  ['Users, groups, routes and filters', 'Imported'],
+  ['Everyday commands', 'Familiar'],
+  ['Users, groups, routes and filters', 'Map one to one'],
   ['SMPP customer connections', 'Re-point only'],
   ['Billing, console and compliance', 'Added'],
 ] as const;
@@ -65,8 +66,8 @@ export default function MigrateJasmin() {
     <Page>
       <PageHero
         eyebrow="Jasmin migration"
-        title={<>Outgrown Jasmin? <span className="text-gradient">Switch without rewriting a thing.</span></>}
-        lead={`${SITE.name} speaks the same HTTP API and command-line operations as Jasmin and uses the same configuration model — then adds the billing, compliance, console and vendor support a growing business needs.`}
+        title={<>Outgrown Jasmin? <span className="text-gradient">Your customers keep their code.</span></>}
+        lead={`${SITE.name} speaks the same HTTP API as Jasmin and uses the same configuration model — then adds the billing, compliance, console and vendor support a growing business needs.`}
         actions={<><ButtonLink to="/contact?interest=Jasmin%20migration" size="lg" arrow>Plan your migration</ButtonLink><ButtonLink to="/compare#open-source" size="lg" variant="ghost-dark">Compare with Jasmin</ButtonLink></>}
         aside={<CompatCard />}
       />

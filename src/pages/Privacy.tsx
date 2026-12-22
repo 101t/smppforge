@@ -16,7 +16,8 @@ export default function Privacy() {
         <h2>2. What we collect</h2>
         <ul>
           <li><strong>Enquiries.</strong> When you request a demo or email us: your name, business email, company, and — if you choose to give them — phone number, country, organization type, expected message volume, what you are interested in and the details in your message, plus the page you sent the form from.</li>
-          <li><strong>Technical data.</strong> This website is static. It sets no cookies, runs no analytics or advertising trackers, and serves its fonts from our own domain. Our hosting provider processes standard request data (such as IP address and browser type) to serve and secure the site.</li>
+          <li><strong>Technical data.</strong> This website is static. It sets no cookies of its own, runs no analytics or advertising trackers, and serves its fonts from our own domain. Our hosting provider processes standard request data (such as IP address and browser type) to serve and secure the site.</li>
+          <li><strong>Videos.</strong> Our videos are hosted on YouTube and load only when you press play, in YouTube&apos;s privacy-enhanced mode. From then on, Google receives your IP address and browser details, and may store information on your device, under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&apos;s privacy policy</a>.</li>
         </ul>
       </section>
       <section>

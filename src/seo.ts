@@ -4,7 +4,7 @@
  * Adding a page: add its route here and in App.tsx.
  */
 import { SITE } from './site';
-import { homeFaq, platformFaq, pricingFaq, migrateFaq, type Faq } from './content';
+import { homeFaq, platformFaq, pricingFaq, migrateFaq, videos, type Faq } from './content';
 
 export interface RouteMeta {
   path: string;
@@ -39,7 +39,7 @@ export const ROUTES: RouteMeta[] = [
   {
     path: '/security', name: 'Security & compliance', priority: 0.8, changefreq: 'monthly',
     title: `Security & SMS Compliance | ${SITE.name}`,
-    description: 'Two-factor sign-in, audit trails, encrypted connections and a built-in compliance engine for sender IDs, consent and quiet hours — on infrastructure you control.',
+    description: 'Two-factor sign-in, audit trails, Fraud Shield against SMS pumping, and built-in rules for sender IDs, opt-in and quiet hours — on infrastructure you control.',
   },
   {
     path: '/compare', name: 'Compare', priority: 0.8, changefreq: 'monthly',
@@ -49,7 +49,7 @@ export const ROUTES: RouteMeta[] = [
   {
     path: '/migrate-from-jasmin', name: 'Migrate from Jasmin', priority: 0.8, changefreq: 'monthly', faq: migrateFaq,
     title: `Jasmin SMS Gateway Alternative — Migrate in Weeks | ${SITE.name}`,
-    description: 'Outgrown Jasmin? SMPP Forge keeps your Jasmin HTTP API and CLI working and adds billing, compliance and a full console. Most teams switch in about five weeks.',
+    description: 'Outgrown Jasmin? SMPP Forge keeps your Jasmin HTTP API working and adds billing, compliance and a full console. Most teams switch in about five weeks.',
   },
   {
     path: '/pricing', name: 'Pricing', priority: 0.8, changefreq: 'monthly', faq: pricingFaq, software: true,
@@ -146,6 +146,8 @@ function software() {
       'Prepaid and postpaid billing, rate cards, invoices and refund rules',
       'Store-and-forward delivery with no duplicate sends',
       'Sender-ID registry and regional compliance engine',
+      'Fraud Shield against SMS pumping',
+      'One-time passcode (verification) API',
       'Operator console and customer self-service portal',
     ],
   };
@@ -155,6 +157,16 @@ export function structuredData(meta: RouteMeta): object {
   const graph: object[] = [organization()];
   if (meta.path === '/') {
     graph.push({ '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: SITE.url, name: SITE.name, publisher: { '@id': ORG_ID }, inLanguage: 'en-US' });
+    graph.push(...videos.map(v => ({
+      '@type': 'VideoObject',
+      name: v.title,
+      description: v.summary,
+      thumbnailUrl: `${SITE.url}${v.poster}`,
+      uploadDate: v.published,
+      duration: `PT${Math.floor(v.seconds / 60)}M${v.seconds % 60}S`,
+      embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
+      publisher: { '@id': ORG_ID },
+    })));
   } else if (!meta.noindex) {
     graph.push({
       '@type': 'BreadcrumbList',

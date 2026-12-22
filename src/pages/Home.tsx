@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight, CircleCheck, RadioTower, Network, Landmark, HeartPulse, Building2, Siren, Coins, PackageCheck, ShieldCheck,
   GitBranch, Repeat, Smartphone, Receipt, RotateCcw, BellRing, Megaphone, MessageSquareText, ChartColumn, Users, Webhook,
-  Lock, Scale, Cloud, Server, Building, ArrowLeftRight,
+  Lock, Scale, Cloud, Server, Building, ArrowLeftRight, ShieldAlert, KeyRound, ServerCog,
 } from 'lucide-react';
 import { Page } from '../components/Layout';
 import {
@@ -11,7 +11,8 @@ import {
 } from '../components/ui';
 import { SignalFlow, ConsoleMock, RouteCard, ComplianceCard } from '../components/Visuals';
 import { SavingsCalculator } from '../components/SavingsCalculator';
-import { homeFaq, threeWay, proofPoints } from '../content';
+import { VideoCard } from '../components/VideoCard';
+import { homeFaq, threeWay, proofPoints, videos } from '../content';
 import { SITE } from '../site';
 
 const AUDIENCES = [
@@ -38,17 +39,20 @@ const CAPABILITIES = [
   { icon: BellRing, title: 'Low-balance alerts', body: 'Customers get an email before they run out of credit — and a receipt for every top-up — so traffic never stops by surprise.' },
   { icon: Megaphone, title: 'Bulk campaigns', body: 'Up to 100,000 messages per campaign, paced to each account, with live progress, cancel at any time and resume after a restart.' },
   { icon: MessageSquareText, title: 'Rich message types', body: 'Flash alerts that appear on screen instantly, contact cards, web links and long messages in any language or emoji.' },
-  { icon: ChartColumn, title: 'Analytics & reports', body: 'Traffic, delivery by carrier, revenue and margin, destinations and peak hours — plus scheduled reports for finance.' },
+  { icon: ChartColumn, title: 'Analytics & reports', body: 'Traffic, delivery by carrier, revenue and margin, destinations and peak hours — plus CSV reports for finance.' },
   { icon: Users, title: 'Customer self-service', body: 'Every customer gets a portal to send, follow delivery and see their balance, prices, invoices and refund terms.' },
   { icon: Webhook, title: 'Live event feeds', body: 'Signed notifications to your systems the moment a message is sent, delivered, fails, is refunded or a reply arrives.' },
-  { icon: Lock, title: 'Enterprise security', body: 'Two-factor sign-in, role-based access, IP allowlists and a complete audit trail of every change.' },
+  { icon: Lock, title: 'Enterprise security', body: 'Two-factor sign-in, role-based access, IP allowlists and an audit trail of administrative changes.' },
+  { icon: ShieldAlert, title: 'Fraud Shield', body: 'Stop SMS pumping with limits per number, range and country, passcode conversion checks and alerts — and see the money it saved.' },
+  { icon: KeyRound, title: 'One-time passcodes', body: 'Send and check verification codes with two API calls. Expiry, resend limits and guessing protection are built in.' },
+  { icon: ServerCog, title: 'Standby server', body: 'Run a second server on standby. It takes over automatically if the first one stops, usually within 30 seconds.' },
 ];
 
 const PROMISES = [
   { icon: PackageCheck, title: 'Accepted means safely stored', body: 'Each message is stored the moment it is accepted, so a carrier outage or a server restart never loses it.' },
   { icon: Repeat, title: 'Rerouted, not refused', body: 'If a carrier is down or busy, messages retry or move to the next route — your customers never see the error.' },
   { icon: ShieldCheck, title: 'Never sent twice', body: 'Even if a server stops mid-delivery, no message goes out twice. Your customers’ end users get one text, not two.' },
-  { icon: Scale, title: 'Every refund, exactly once', body: 'Charges and refunds settle exactly once, so customer balances, invoices and your ledger always agree.' },
+  { icon: Scale, title: 'Every refund, exactly once', body: 'A failed message is refunded once at most, by the rules you set, and the refund shows on the customer’s next invoice.' },
 ];
 
 function JourneyCard() {
@@ -94,10 +98,10 @@ export default function Home() {
         <DarkBackdrop strong />
         <Container className="relative grid items-center gap-12 pb-20 lg:grid-cols-[1fr_1.05fr] lg:pb-24">
           <div className="animate-fade-up">
-            <Link to="/platform#deliver" className="group inline-flex items-center gap-2 rounded-full bg-white/5 py-1 pl-1 pr-3 text-xs font-medium text-ink-200 ring-1 ring-white/10 transition hover:ring-white/25">
+            <Link to="/platform#protect" className="group inline-flex items-center gap-2 rounded-full bg-white/5 py-1 pl-1 pr-3 text-xs font-medium text-ink-200 ring-1 ring-white/10 transition hover:ring-white/25">
               <span className="rounded-full bg-cyan-400/15 px-2 py-0.5 font-semibold text-cyan-300">New</span>
-              <span className="sm:hidden">Zero-duplicate delivery</span>
-              <span className="hidden sm:inline">Store-and-forward delivery with zero duplicate sends</span>
+              <span className="sm:hidden">Fraud Shield</span>
+              <span className="hidden sm:inline">Fraud Shield: stop SMS pumping before you pay for it</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
             </Link>
             <h1 className="mt-7 text-[2.6rem] font-bold leading-[1.04] tracking-tight sm:text-6xl xl:text-[4.1rem]">
@@ -179,8 +183,20 @@ export default function Home() {
         </Container>
       </Section>
 
+      {/* ═════════ VIDEOS ═════════ */}
+      <Section id="videos">
+        <Container>
+          <SectionHead eyebrow="Watch" title={`See ${SITE.name} in action`}
+            lead="Start with the two-minute film, then take the full console tour or go deep on routing." />
+          <div className="mx-auto mt-14 grid max-w-6xl gap-6 md:grid-cols-2">
+            {videos.map((v, i) => <VideoCard key={v.id} video={v} className={i === 0 ? 'md:col-span-2' : ''} />)}
+          </div>
+          <p className="mt-6 text-center text-sm text-ink-500">Videos play from YouTube, and load only when you press play.</p>
+        </Container>
+      </Section>
+
       {/* ═════════ CAPABILITIES ═════════ */}
-      <Section>
+      <Section tone="muted">
         <Container>
           <SectionHead eyebrow="Platform" title="Everything you need to run messaging as a business"
             lead="Routing, billing, delivery, compliance and reporting in one product — no glue code between five different tools." />
@@ -272,9 +288,9 @@ export default function Home() {
             <DarkBackdrop />
             <div className="relative">
               <IconBadge icon={ArrowLeftRight} dark size="lg" />
-              <h2 className="mt-6 text-3xl font-bold tracking-tight">Running Jasmin? Switch without rewriting a line.</h2>
-              <p className="mt-4 text-ink-200">{SITE.name} speaks the APIs and commands your customers and team already use. Run both side by side and move traffic route by route.</p>
-              <CheckList dark className="mt-6" items={['Jasmin-compatible HTTP API and CLI', 'Same users, groups, routes and filters', 'Typical cut-over in about five weeks']} />
+              <h2 className="mt-6 text-3xl font-bold tracking-tight">Running Jasmin? Your customers keep their code.</h2>
+              <p className="mt-4 text-ink-200">{SITE.name} accepts the HTTP requests your customers already send. Run both side by side and move traffic route by route.</p>
+              <CheckList dark className="mt-6" items={['Jasmin-compatible HTTP API and familiar commands', 'Same users, groups, routes and filters', 'Typical cut-over in about five weeks']} />
               <ButtonLink to="/migrate-from-jasmin" variant="light" arrow className="mt-8">Plan your migration</ButtonLink>
             </div>
           </div>

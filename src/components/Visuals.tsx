@@ -106,7 +106,7 @@ const SIDEBAR = [
   { icon: Users, label: 'Customers' },
   { icon: Receipt, label: 'Billing & invoices' },
   { icon: GitBranch, label: 'Routing' },
-  { icon: ShieldCheck, label: 'Compliance' },
+  { icon: ShieldCheck, label: 'Sender IDs' },
   { icon: ChartColumn, label: 'Analytics' },
   { icon: FileText, label: 'Reports' },
 ];

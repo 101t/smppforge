@@ -1,7 +1,7 @@
 import { Page } from './Layout';
 import { Container } from './ui';
 
-export const LEGAL_UPDATED = 'October 18, 2026';
+export const LEGAL_UPDATED = 'December 22, 2026';
 
 export function LegalPage({ title, updated = LEGAL_UPDATED, children }: { title: string; updated?: string; children: React.ReactNode }) {
   return (

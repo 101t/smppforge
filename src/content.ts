@@ -6,6 +6,39 @@ import { SITE } from './site';
 
 export interface Faq { q: string; a: string }
 
+export interface Video {
+  /** YouTube ID. */
+  id: string;
+  title: string;
+  summary: string;
+  seconds: number;
+  /** YouTube publish time. */
+  published: string;
+  poster: string;
+  /** Anything in the film the product does not do today. */
+  note?: string;
+}
+
+/** The first one is shown large. */
+export const videos: Video[] = [
+  {
+    id: '-2NZj0wC42E', title: 'Own Your SMS Business', seconds: 118, published: '2026-10-23T12:30:30-07:00',
+    poster: '/videos/own-your-sms-business.jpg',
+    summary: `What ${SITE.name} does and who it is for, in two minutes: connect customers, route, bill and deliver, with no fee on every message.`,
+  },
+  {
+    id: 'CjekBLBUn4w', title: 'An Enterprise SMS Gateway: From Zero to Delivered', seconds: 706, published: '2026-10-24T13:16:13-07:00',
+    poster: '/videos/product-tour.jpg',
+    summary: 'The full console tour: onboard a customer, add credit, send single and bulk messages, and follow each one to delivery on the built-in simulator.',
+    note: 'The interceptors shown at 9:53 are not active yet. They are on our roadmap.',
+  },
+  {
+    id: 'P48SFhz8Xr4', title: 'Routing Tutorial: Failover, Least-Cost, MNP & HLR by Example', seconds: 764, published: '2026-11-16T08:35:25-08:00',
+    poster: '/videos/routing-tutorial.jpg',
+    summary: 'For technical teams: one example network, every routing strategy, and what happens when a carrier is down, out of credit or returns an error.',
+  },
+];
+
 export const homeFaq: Faq[] = [
   {
     q: `What is ${SITE.name}?`,
@@ -25,7 +58,7 @@ export const homeFaq: Faq[] = [
   },
   {
     q: 'We run Jasmin today. How hard is it to switch?',
-    a: `${SITE.name} accepts the same HTTP requests and command-line operations as Jasmin and uses the same configuration model, so existing integrations keep working. Most teams run both side by side and move traffic route by route over about five weeks.`,
+    a: `${SITE.name} accepts the same HTTP requests as Jasmin and uses the same configuration model, so your customers’ integrations keep working. Most teams run both side by side and move traffic route by route over about five weeks.`,
   },
   {
     q: 'What happens when a carrier goes down?',
@@ -36,7 +69,11 @@ export const homeFaq: Faq[] = [
 export const platformFaq: Faq[] = [
   {
     q: 'Which protocols and interfaces are supported?',
-    a: 'Customers and carriers connect over SMPP versions 3.3, 3.4 and 5.0, with encrypted sessions available. Applications use a modern REST API with interactive documentation or the Jasmin-compatible HTTP API, and your team works in a web console or a scriptable command line.',
+    a: 'Customers and carriers connect over SMPP versions 3.3, 3.4 and 5.0. Applications use a modern REST API with interactive documentation or the Jasmin-compatible HTTP API, and your team works in a web console.',
+  },
+  {
+    q: 'Can SMPP connections be encrypted?',
+    a: 'Yes, by placing a standard TLS proxy or a VPN in front of the gateway. SMPP encryption built into the gateway itself is on our roadmap.',
   },
   {
     q: 'Can our customers manage their own accounts?',
@@ -44,7 +81,7 @@ export const platformFaq: Faq[] = [
   },
   {
     q: 'Does it support high availability?',
-    a: `Today ${SITE.name} runs as a single server per deployment, with automatic failover between carriers and durable message storage that survives restarts. Active-active clustering is on our public roadmap — ask us for timing.`,
+    a: 'Yes, as an active and standby pair. If the active server stops, the standby takes over automatically, usually within 30 seconds, and picks up the messages already stored in the shared database. Traffic also fails over between carriers on its own. Active-active clustering is on our roadmap.',
   },
   {
     q: 'Where does our data live?',
@@ -90,7 +127,7 @@ export const migrateFaq: Faq[] = [
   },
   {
     q: 'What about our operations scripts?',
-    a: 'Your team keeps the familiar command-line operations for users, groups, connectors, routes, filters and interceptors, so runbooks carry over.',
+    a: 'The familiar commands for users, groups, connectors, routes and filters work for day-to-day operations. Make permanent changes in the web console or the API: changes made on the command line are not yet kept after a restart. Jasmin’s Python interceptor scripts do not carry over, so we review them with you during the evaluation.',
   },
   {
     q: 'How long does a migration take?',
@@ -133,7 +170,7 @@ export const openSource: { feature: string; forge: Cell; jasmin: Cell; kannel: C
   { feature: 'Signed webhooks & delivery callbacks', forge: yes('Signed, retried'), jasmin: part('Delivery callbacks'), kannel: part('Delivery callbacks') },
   { feature: 'Two-factor sign-in & audit trail', forge: yes('Built in'), jasmin: no('No'), kannel: no('No') },
   { feature: 'Monitoring integration', forge: yes('Dashboards + metrics export'), jasmin: yes('Metrics export'), kannel: part('Status page') },
-  { feature: 'Jasmin API & CLI compatibility', forge: yes('Yes'), jasmin: yes('Native'), kannel: no('No') },
+  { feature: 'Jasmin API & CLI compatibility', forge: part('HTTP API, core commands'), jasmin: yes('Native'), kannel: no('No') },
 ];
 
 export const landscape = [
@@ -173,17 +210,23 @@ export const roadmap = {
     'Least-cost, failover and number-portability routing',
     'Prepaid and postpaid billing, rate cards, invoices and refund rules',
     'Store-and-forward delivery that never sends a message twice',
+    'Fraud Shield against SMS pumping, and a one-time passcode API',
+    'Sender-ID registry with look-alike protection',
+    'Regional opt-in, quiet-hour and content rules',
+    'Automatic takeover by a standby server',
     'Bulk campaigns of up to 100,000 messages that resume after a restart',
-    'Sender-ID registry and regional compliance engine',
     'Rich messages: flash alerts, contact cards, push links and more',
     'Analytics, revenue and margin reports, low-balance alerts',
   ],
   next: [
-    'Active-active clustering and high availability',
+    'SMPP encryption built into the gateway',
+    'Interceptors: your own rules on messages in flight',
+    'Permanent storage for regional rules and consent, with local-time quiet hours',
+    'Active-active clustering',
     'Kubernetes Helm charts',
+    'AWS Marketplace listing',
     'Carrier SLA monitoring and automated alerting',
     'White-label console branding',
-    'AWS Marketplace listing',
   ],
 };
 

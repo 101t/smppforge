@@ -70,7 +70,8 @@ Either key is public by design (it only allows sending to your inbox), so a repo
 |------|-------|
 | Brand name, emails, domain, office location | `src/site.ts` |
 | Page titles, descriptions, sitemap priorities | `src/seo.ts` |
-| FAQs, comparison tables, sender-ID rules, roadmap, proof points | `src/content.ts` |
+| Videos, FAQs, comparison tables, sender-ID rules, roadmap, proof points | `src/content.ts` |
+| Video posters (copied from YouTube) | `public/videos/` |
 | Pages | `src/pages/*.tsx` |
 | Slide decks (`/slides/sales`, `/slides/overview`) | `src/slides/decks.tsx` |
 | Colors, fonts, slide sizing | `src/index.css` (`@theme` tokens) |
@@ -81,7 +82,8 @@ Either key is public by design (it only allows sending to your inbox), so a repo
 
 Midnight navy (`ink-*`) for the network, signal blue (`brand-*`) for the brand, cyan for data in
 motion, amber for the spark in the logo. Display font Space Grotesk, text font Inter — both
-self-hosted, so the site makes no third-party requests.
+self-hosted. The site makes no third-party request until a visitor plays a video; keep it that way, the
+privacy policy says so.
 
 ### Slide decks
 
@@ -91,6 +93,8 @@ slide scales as one picture on screen, in full screen (F) and in **Save PDF**, w
 
 ### Claims
 
+- Check a claim against `docs/STATUS.md` in the product repository before publishing it. When a gap there
+  closes, move its line in `roadmap` (`src/content.ts`) from `next` to `available`.
 - Describe what the product does for the business, never how it is built: no languages,
   frameworks, databases, queues, ports or protocol internals.
 - Performance is stated qualitatively ("thousands of messages per second on a single server").

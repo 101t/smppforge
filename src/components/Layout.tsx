@@ -92,6 +92,7 @@ const FOOTER: { title: string; links: { to: string; label: string }[] }[] = [
   {
     title: 'Resources',
     links: [
+      { to: '/#videos', label: 'Videos' },
       { to: '/compare', label: 'Compare gateways' },
       { to: '/migrate-from-jasmin', label: 'Migrate from Jasmin' },
       { to: '/slides/sales', label: 'Why SMPP Forge (deck)' },
